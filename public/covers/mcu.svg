@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0E17"/>
+  <radialGradient id="mcu-glow" cx="72%" cy="42%" r="60%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#B91C1C" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#0B0E17" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#mcu-glow)"/>
+  <g opacity="0.28" stroke="#F59E0B" stroke-width="1.2">
+    <circle cx="860" cy="290" r="240"/>
+    <circle cx="860" cy="290" r="185" stroke-dasharray="6 8"/>
+    <circle cx="860" cy="290" r="128"/>
+    <circle cx="860" cy="290" r="64" stroke-opacity="0.7"/>
+    <line x1="560" y1="290" x2="1160" y2="290" stroke-opacity="0.35"/>
+    <line x1="860" y1="20" x2="860" y2="560" stroke-opacity="0.35"/>
+  </g>
+  <g fill="#FBBF24" opacity="0.7">
+    <circle cx="860" cy="50" r="4"/>
+    <circle cx="1045" cy="290" r="4"/>
+    <circle cx="732" cy="290" r="3"/>
+    <circle cx="924" cy="180" r="3.5"/>
+  </g>
+  <path d="M80 490 H520" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.45"/>
+  <circle cx="80" cy="490" r="4" fill="#F59E0B"/>
+  <circle cx="240" cy="490" r="3" fill="#38BDF8"/>
+  <circle cx="390" cy="490" r="3" fill="#F59E0B"/>
+  <circle cx="520" cy="490" r="4" fill="#38BDF8"/>
+</svg>

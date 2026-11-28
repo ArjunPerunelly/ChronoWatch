@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0D16"/>
+  <radialGradient id="xm-glow" cx="72%" cy="50%" r="55%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.18"/>
+    <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#0A0D16" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#xm-glow)"/>
+  <g stroke-width="1.5" opacity="0.32">
+    <circle cx="860" cy="315" r="210" stroke="#F59E0B"/>
+    <circle cx="860" cy="315" r="170" stroke="#38BDF8" stroke-dasharray="8 6"/>
+    <line x1="712" y1="167" x2="1008" y2="463" stroke="#F59E0B"/>
+    <line x1="1008" y1="167" x2="712" y2="463" stroke="#38BDF8"/>
+  </g>
+  <g opacity="0.5">
+    <path d="M100 360 C 260 360, 320 260, 480 260" stroke="#F59E0B" stroke-width="2" fill="none"/>
+    <path d="M100 360 C 260 360, 320 440, 480 440" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <circle cx="100" cy="360" r="4" fill="#F8FAFC"/>
+    <circle cx="480" cy="260" r="4" fill="#F59E0B"/>
+    <circle cx="480" cy="440" r="4" fill="#38BDF8"/>
+  </g>
+</svg>
