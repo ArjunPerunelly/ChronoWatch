@@ -21,11 +21,32 @@ interface Props {
 
 const { franchise } = Astro.props;
 const enriched = await enrichFranchise(franchise);
+
+// Build the AEO answer snippet
+const chronoFirst = [...enriched.entries].sort((a, b) => a.chronologicalOrder - b.chronologicalOrder)[0];
+const releaseFirst = [...enriched.entries].sort((a, b) => a.releaseOrder - b.releaseOrder)[0];
+const runtime = formatDuration(enriched.stats.totalMinutes);
+const formatList: string[] = [];
+if (enriched.stats.movieCount > 0) formatList.push(`${enriched.stats.movieCount} ${enriched.stats.movieCount === 1 ? 'movie' : 'movies'}`);
+if (enriched.stats.seriesCount > 0) formatList.push(`${enriched.stats.seriesCount} ${enriched.stats.seriesCount === 1 ? 'series' : 'series'}`);
+const formatSplit = formatList.join(' and ');
+
+let answerSnippet = `The ${enriched.name} franchise includes ${enriched.stats.totalTitles} titles (${formatSplit}) with a total runtime of ${runtime}.`;
+if (chronoFirst && releaseFirst && chronoFirst.entryKey !== releaseFirst.entryKey) {
+  answerSnippet += ` Start with ${chronoFirst.displayTitle} (${chronoFirst.releaseYear ?? 'TBA'}) in chronological order, or ${releaseFirst.displayTitle} (${releaseFirst.releaseYear ?? 'TBA'}) in release order.`;
+} else if (chronoFirst) {
+  answerSnippet += ` Start with ${chronoFirst.displayTitle} (${chronoFirst.releaseYear ?? 'TBA'}).`;
+}
+
+const ogImage = enriched.franchisePosterUrl ?? enriched.posterUrls[0] ?? undefined;
+const seoDescription = `${answerSnippet.slice(0, 155).trimEnd()}…`;
 ---
 
 <Layout
-  title={`${enriched.name} Watch Order — ChronoWatch`}
-  description={enriched.description}
+  title={`${enriched.name} Watch Order — Chronological & Release | ChronoWatch`}
+  description={seoDescription}
+  ogImage={ogImage}
+  slug={enriched.slug}
 >
   <div class="mx-auto max-w-[1600px] space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
     <nav aria-label="Breadcrumb">
@@ -58,6 +79,9 @@ const enriched = await enrichFranchise(franchise);
             </h1>
             <p class="max-w-[68ch] text-sm leading-relaxed text-[#b0bacd] sm:text-base">
               {enriched.description}
+            </p>
+            <p class="max-w-[68ch] mt-2 text-xs leading-relaxed text-[#8b96ab]">
+              {answerSnippet}
             </p>
           </div>
 

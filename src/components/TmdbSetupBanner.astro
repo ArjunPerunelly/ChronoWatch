@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { status } = Astro.props;
-const shouldShow = !status.configured || Boolean(status.errorMessage);
+const shouldShow = import.meta.env.DEV && (!status.configured || Boolean(status.errorMessage));
 ---
 
 {
@@ -19,8 +19,8 @@ const shouldShow = !status.configured || Boolean(status.errorMessage);
         <div class="space-y-1">
           <p class="font-medium text-amber-200">
             {status.configured
-              ? 'TMDB API request encountered an issue — showing local fallback metadata'
-              : 'TMDB_API_KEY is not configured — showing local fallback metadata'}
+              ? 'API request encountered an issue — showing local fallback metadata'
+              : 'API key is not configured — showing local fallback metadata'}
           </p>
           <p class="text-xs leading-relaxed text-amber-100/80">
             {status.errorMessage ? (
@@ -28,21 +28,12 @@ const shouldShow = !status.configured || Boolean(status.errorMessage);
             ) : (
               <>
                 Copy <code class="font-mono-data rounded bg-black/30 px-1.5 py-0.5 text-amber-200">.env.example</code> to{' '}
-                <code class="font-mono-data rounded bg-black/30 px-1.5 py-0.5 text-amber-200">.env</code>, set{' '}
-                <code class="font-mono-data rounded bg-black/30 px-1.5 py-0.5 text-amber-200">TMDB_API_KEY</code>, and
-                restart the dev server or rebuild to load official posters, overviews, and episode runtimes.
+                <code class="font-mono-data rounded bg-black/30 px-1.5 py-0.5 text-amber-200">.env</code>, set the
+                API key, and restart the dev server or rebuild to load official posters, overviews, and episode runtimes.
               </>
             )}
           </p>
         </div>
-        <a
-          href="https://www.themoviedb.org/settings/api"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-amber-300/30 bg-amber-400/10 px-3 py-1.5 text-xs font-medium text-amber-200 transition-colors hover:bg-amber-400/20"
-        >
-          Get TMDB Key
-        </a>
       </div>
     </aside>
   )

@@ -11,17 +11,23 @@ const enrichedFranchises = await Promise.all(
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((franchise) => enrichFranchise(franchise)),
 );
+
+const totalEntries = enrichedFranchises.reduce((sum, f) => sum + f.stats.totalTitles, 0);
 ---
 
-<Layout>
+<Layout
+  title="ChronoWatch — Movie & TV Franchise Watch Orders (Chronological & Release)"
+  description={`Browse chronological and release watch orders for ${enrichedFranchises.length} movie and TV franchises covering ${totalEntries} titles. Track your progress locally and keep spoilers hidden.`}
+>
   <div class="mx-auto max-w-[1600px] space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
     <section class="max-w-4xl space-y-2.5">
       <h1 class="text-balance font-display text-3xl font-bold tracking-tight text-[#f3f5f8] sm:text-4xl lg:text-5xl">
-        Watch every universe in the order it belongs.
+        Movie & TV Franchise Watch Orders
       </h1>
       <p class="max-w-[65ch] text-sm leading-relaxed text-[#b0bacd] sm:text-base">
-        Compare chronological timelines against theatrical release order, track every movie, series,
-        and episode arc locally, and keep spoilers blurred until you are ready.
+        Find the best order to watch {enrichedFranchises.length} franchises covering {totalEntries} movies and series.
+        Compare chronological timelines against theatrical release order, track every title locally,
+        and keep spoilers blurred until you are ready.
       </p>
     </section>
 
