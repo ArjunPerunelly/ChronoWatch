@@ -1,0 +1,52 @@
+{
+  "slug": "rush-hour",
+  "name": "Rush Hour",
+  "description": "Follow Chief Inspector Lee and Detective James Carter from Los Angeles to Hong Kong and Paris.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 2109,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1998 (Los Angeles)",
+      "fallbackTitle": "Rush Hour",
+      "fallbackYear": "1998",
+      "fallbackRuntimeMinutes": 98
+    },
+    {
+      "tmdbId": 5175,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        2109
+      ],
+      "timelineLabel": "2001 (Hong Kong & Las Vegas)",
+      "fallbackTitle": "Rush Hour 2",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 5174,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        2109,
+        5175
+      ],
+      "timelineLabel": "2007 (Paris)",
+      "fallbackTitle": "Rush Hour 3",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 91
+    }
+  ],
+  "genre": "Action & Adventure"
+}

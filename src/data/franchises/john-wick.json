@@ -1,0 +1,99 @@
+{
+  "slug": "john-wick",
+  "name": "John Wick",
+  "description": "Enter the High Table underworld from Winston's 1970s Continental takeover through John Wick's relentless chapters and Ballerina's mid-saga mission.",
+  "coverImage": "/covers/john-wick.svg",
+  "entries": [
+    {
+      "tmdbId": 72710,
+      "mediaType": "tv",
+      "releaseOrder": 4,
+      "chronologicalOrder": 1,
+      "season": 1,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1970s (New York Continental)",
+      "fallbackTitle": "The Continental: From the World of John Wick",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 270
+    },
+    {
+      "tmdbId": 245891,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Present (Week 1)",
+      "fallbackTitle": "John Wick",
+      "fallbackYear": "2014",
+      "fallbackRuntimeMinutes": 101
+    },
+    {
+      "tmdbId": 324552,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        245891
+      ],
+      "timelineLabel": "Present (Days Later)",
+      "fallbackTitle": "John Wick: Chapter 2",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 122
+    },
+    {
+      "tmdbId": 458156,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        245891,
+        324552
+      ],
+      "timelineLabel": "Present (Excommunicado)",
+      "fallbackTitle": "John Wick: Chapter 3 - Parabellum",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 131
+    },
+    {
+      "tmdbId": 541671,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        245891,
+        458156
+      ],
+      "timelineLabel": "Between Chapter 3 & Chapter 4",
+      "notes": "Set during the Ruska Roma period between Parabellum and Chapter 4.",
+      "fallbackTitle": "Ballerina",
+      "fallbackYear": "2025",
+      "fallbackRuntimeMinutes": 125
+    },
+    {
+      "tmdbId": 603692,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        245891,
+        324552,
+        458156
+      ],
+      "timelineLabel": "Months Later (Osaka -> Paris)",
+      "fallbackTitle": "John Wick: Chapter 4",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 170
+    }
+  ],
+  "genre": "Action & Adventure"
+}

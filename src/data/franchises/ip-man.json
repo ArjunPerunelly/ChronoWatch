@@ -1,0 +1,84 @@
+{
+  "slug": "ip-man",
+  "name": "Ip Man",
+  "description": "Follow Wing Chun grandmaster Ip Man from 1930s Foshan to post-war Hong Kong, Master Z, and San Francisco.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 14756,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1935–1945 (Foshan)",
+      "fallbackTitle": "Ip Man",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 37472,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        14756
+      ],
+      "timelineLabel": "1950 (Hong Kong)",
+      "fallbackTitle": "Ip Man 2",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 365222,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        14756,
+        37472
+      ],
+      "timelineLabel": "1959 (Hong Kong)",
+      "fallbackTitle": "Ip Man 3",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 105
+    },
+    {
+      "tmdbId": 450001,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "essentialPrerequisites": [
+        365222
+      ],
+      "timelineLabel": "1960s (Spin-Off: Cheung Tin-chi)",
+      "fallbackTitle": "Master Z: Ip Man Legacy",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 449924,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        14756,
+        37472,
+        365222
+      ],
+      "timelineLabel": "1964 (San Francisco)",
+      "fallbackTitle": "Ip Man 4: The Finale",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 107
+    }
+  ],
+  "genre": "Drama & Classics"
+}

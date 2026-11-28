@@ -1,0 +1,129 @@
+{
+  "slug": "james-bond",
+  "name": "James Bond",
+  "description": "Follow 007 from Sean Connery and Pierce Brosnan’s signature missions through Daniel Craig’s serialized Casino Royale-to-No Time to Die arc.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 646,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Classic Era",
+      "timelineLabel": "1962 (First 007 Mission)",
+      "fallbackTitle": "Dr. No",
+      "fallbackYear": "1962",
+      "fallbackRuntimeMinutes": 110
+    },
+    {
+      "tmdbId": 658,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Classic Era",
+      "timelineLabel": "1964 (Fort Knox)",
+      "fallbackTitle": "Goldfinger",
+      "fallbackYear": "1964",
+      "fallbackRuntimeMinutes": 110
+    },
+    {
+      "tmdbId": 710,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Brosnan Era",
+      "timelineLabel": "1995 (Post-Cold War)",
+      "fallbackTitle": "GoldenEye",
+      "fallbackYear": "1995",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 36557,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Craig Era",
+      "timelineLabel": "2006 (00-Status Earned)",
+      "fallbackTitle": "Casino Royale",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 144
+    },
+    {
+      "tmdbId": 10764,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Craig Era",
+      "essentialPrerequisites": [
+        36557
+      ],
+      "timelineLabel": "2008 (Minutes After Casino Royale)",
+      "fallbackTitle": "Quantum of Solace",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 37724,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Craig Era",
+      "essentialPrerequisites": [
+        36557
+      ],
+      "timelineLabel": "2012 (MI6 Attack)",
+      "fallbackTitle": "Skyfall",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 143
+    },
+    {
+      "tmdbId": 206647,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Craig Era",
+      "essentialPrerequisites": [
+        36557,
+        10764,
+        37724
+      ],
+      "timelineLabel": "2015 (Blofeld Reveal)",
+      "fallbackTitle": "Spectre",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 148
+    },
+    {
+      "tmdbId": 370172,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Craig Era",
+      "essentialPrerequisites": [
+        36557,
+        37724,
+        206647
+      ],
+      "timelineLabel": "2021 (Craig Finale)",
+      "fallbackTitle": "No Time to Die",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 163
+    }
+  ],
+  "genre": "Action & Adventure"
+}

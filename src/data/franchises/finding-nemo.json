@@ -1,0 +1,38 @@
+{
+  "slug": "finding-nemo",
+  "name": "Finding Nemo / Dory",
+  "description": "Swim across the East Australian Current with Marlin, Nemo, and Dory.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 12,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Great Barrier Reef -> Sydney",
+      "fallbackTitle": "Finding Nemo",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 100
+    },
+    {
+      "tmdbId": 127380,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        12
+      ],
+      "timelineLabel": "One Year Later (California)",
+      "fallbackTitle": "Finding Dory",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 97
+    }
+  ],
+  "genre": "Animation & Family"
+}

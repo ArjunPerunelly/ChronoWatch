@@ -10,6 +10,7 @@ export interface FranchiseEntryInput {
   episodeRange?: string;
   isCanon: boolean;
   priority?: WatchPriority;
+  category?: string;
   essentialPrerequisites?: number[];
   timelineLabel: string;
   notes?: string;
@@ -25,6 +26,8 @@ export interface FranchiseInput {
   name: string;
   description: string;
   coverImage: string;
+  genre?: string;
+  posterMovieId?: number;
   entries: FranchiseEntryInput[];
 }
 
@@ -41,6 +44,7 @@ export interface EnrichedEntry {
   episodeCount?: number;
   isCanon: boolean;
   priority: WatchPriority;
+  category?: string;
   essentialPrerequisites?: number[];
   isShort: boolean;
   isAnimated: boolean;
@@ -81,6 +85,10 @@ export interface EnrichedFranchise {
   name: string;
   description: string;
   coverImage: string;
+  genre?: string;
+  franchisePosterUrl: string | null;
+  posterUrls: string[];
+  backdropUrl: string | null;
   entries: EnrichedEntry[];
   stats: FranchiseStats;
   tmdbStatus: TmdbStatus;

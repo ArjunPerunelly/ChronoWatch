@@ -1,0 +1,157 @@
+{
+  "slug": "jurassic",
+  "name": "Jurassic Park & World",
+  "description": "Visit Isla Nublar and Isla Sorna in chronological order—including the original trilogy, Camp Cretaceous, Battle at Big Rock, Chaos Theory, and Rebirth.",
+  "coverImage": "/covers/jurassic.svg",
+  "entries": [
+    {
+      "tmdbId": 329,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1993 (Isla Nublar)",
+      "fallbackTitle": "Jurassic Park",
+      "fallbackYear": "1993",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 330,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        329
+      ],
+      "timelineLabel": "1997 (Isla Sorna)",
+      "fallbackTitle": "The Lost World: Jurassic Park",
+      "fallbackYear": "1997",
+      "fallbackRuntimeMinutes": 129
+    },
+    {
+      "tmdbId": 331,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2001 (Isla Sorna)",
+      "fallbackTitle": "Jurassic Park III",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 135397,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        329
+      ],
+      "timelineLabel": "2015 (Park Reopens)",
+      "fallbackTitle": "Jurassic World",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 93741,
+      "mediaType": "tv",
+      "releaseOrder": 7,
+      "chronologicalOrder": 5,
+      "season": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "2015–2016 (Nublar Six)",
+      "notes": "Overlaps directly with the fall of Jurassic World.",
+      "fallbackTitle": "Jurassic World: Camp Cretaceous",
+      "fallbackYear": "2020",
+      "fallbackRuntimeMinutes": 192
+    },
+    {
+      "tmdbId": 351286,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        329,
+        135397
+      ],
+      "timelineLabel": "2018 (Mt. Sibo Eruption)",
+      "fallbackTitle": "Jurassic World: Fallen Kingdom",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 129
+    },
+    {
+      "tmdbId": 630322,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "isShort": true,
+      "priority": "optional",
+      "timelineLabel": "2019",
+      "notes": "Canonical 8-minute short bridging Fallen Kingdom and Dominion.",
+      "fallbackTitle": "Battle at Big Rock",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 8
+    },
+    {
+      "tmdbId": 237512,
+      "mediaType": "tv",
+      "releaseOrder": 9,
+      "chronologicalOrder": 8,
+      "season": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "2021–2022 (Pre-Dominion)",
+      "fallbackTitle": "Jurassic World: Chaos Theory",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 240
+    },
+    {
+      "tmdbId": 507086,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        329,
+        330,
+        135397,
+        351286
+      ],
+      "timelineLabel": "2022 (Biosyn Valley)",
+      "fallbackTitle": "Jurassic World Dominion",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 147
+    },
+    {
+      "tmdbId": 1234821,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        329,
+        135397,
+        507086
+      ],
+      "timelineLabel": "2027 (Equatorial Biosphere)",
+      "fallbackTitle": "Jurassic World Rebirth",
+      "fallbackYear": "2025",
+      "fallbackRuntimeMinutes": 134
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

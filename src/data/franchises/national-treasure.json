@@ -1,0 +1,49 @@
+{
+  "slug": "national-treasure",
+  "name": "National Treasure",
+  "description": "Decode Founding Father ciphers with Ben Gates and uncover lost Pan-American relics in Edge of History.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 2059,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2004 (Declaration of Independence)",
+      "fallbackTitle": "National Treasure",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 131
+    },
+    {
+      "tmdbId": 6637,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        2059
+      ],
+      "timelineLabel": "2007 (City of Gold)",
+      "fallbackTitle": "National Treasure: Book of Secrets",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 137437,
+      "mediaType": "tv",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "season": 1,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2022 (Pan-American Treasure)",
+      "fallbackTitle": "National Treasure: Edge of History",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 470
+    }
+  ],
+  "genre": "Action & Adventure"
+}

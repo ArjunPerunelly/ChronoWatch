@@ -1,0 +1,53 @@
+{
+  "slug": "zootopia",
+  "name": "Zootopia",
+  "description": "Join Judy Hopps and Nick Wilde in Zootopia, its anthology shorts series, and Zootopia 2.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 269149,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "ZPD Case #1 (Night Howlers)",
+      "fallbackTitle": "Zootopia",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 114463,
+      "mediaType": "tv",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "season": 1,
+      "isCanon": true,
+      "isShort": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "Parallel Shorts",
+      "fallbackTitle": "Zootopia+",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 60
+    },
+    {
+      "tmdbId": 1084242,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        269149
+      ],
+      "timelineLabel": "Marsh Market Mystery",
+      "fallbackTitle": "Zootopia 2",
+      "fallbackYear": "2025",
+      "fallbackRuntimeMinutes": 108
+    }
+  ],
+  "genre": "Animation & Family"
+}

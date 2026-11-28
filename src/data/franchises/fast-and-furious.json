@@ -1,0 +1,162 @@
+{
+  "slug": "fast-and-furious",
+  "name": "Fast & Furious",
+  "description": "Experience Dom Toretto's crew in true chronological order—where The Fast and the Furious: Tokyo Drift sits after Fast & Furious 6 before Furious 7.",
+  "coverImage": "/covers/fast.svg",
+  "entries": [
+    {
+      "tmdbId": 9799,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2001 (Los Angeles)",
+      "fallbackTitle": "The Fast and the Furious",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 584,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2003 (Miami)",
+      "fallbackTitle": "2 Fast 2 Furious",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 13804,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2009",
+      "notes": "Reunites Dom, Brian, and Han prior to the events of Tokyo Drift.",
+      "fallbackTitle": "Fast & Furious",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 51497,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2011 (Rio Heist)",
+      "fallbackTitle": "Fast Five",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 82992,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2013",
+      "notes": "Post-credits scene connects directly into Han's crash in Tokyo Drift.",
+      "fallbackTitle": "Fast & Furious 6",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 9615,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        13804,
+        51497,
+        82992
+      ],
+      "timelineLabel": "2014 (Tokyo)",
+      "notes": "Released 3rd, but takes place chronologically between Fast & Furious 6 and Furious 7.",
+      "fallbackTitle": "The Fast and the Furious: Tokyo Drift",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 104
+    },
+    {
+      "tmdbId": 168259,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9799,
+        51497,
+        82992,
+        9615
+      ],
+      "timelineLabel": "2015",
+      "fallbackTitle": "Furious 7",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 137
+    },
+    {
+      "tmdbId": 337339,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2017",
+      "fallbackTitle": "The Fate of the Furious",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 136
+    },
+    {
+      "tmdbId": 384018,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2019 (Spin-Off)",
+      "fallbackTitle": "Fast & Furious Presents: Hobbs & Shaw",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 137
+    },
+    {
+      "tmdbId": 385128,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2021",
+      "fallbackTitle": "F9",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 143
+    },
+    {
+      "tmdbId": 385687,
+      "mediaType": "movie",
+      "releaseOrder": 11,
+      "chronologicalOrder": 11,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9799,
+        51497,
+        168259,
+        337339,
+        385128
+      ],
+      "timelineLabel": "2023",
+      "fallbackTitle": "Fast X",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 142
+    }
+  ],
+  "genre": "Action & Adventure"
+}

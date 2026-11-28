@@ -1,0 +1,83 @@
+{
+  "slug": "the-matrix",
+  "name": "The Matrix",
+  "description": "Plug into Neo’s awakening, The Animatrix anthology, the Machine War in Zion, and The Matrix Resurrections.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 603,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1999 (The Awakening)",
+      "fallbackTitle": "The Matrix",
+      "fallbackYear": "1999",
+      "fallbackRuntimeMinutes": 136
+    },
+    {
+      "tmdbId": 55931,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "Pre-Reloaded (Animated Anthology)",
+      "notes": "Includes The Second Renaissance and Final Flight of the Osiris leading straight into Reloaded.",
+      "fallbackTitle": "The Animatrix",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 100
+    },
+    {
+      "tmdbId": 604,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        603
+      ],
+      "timelineLabel": "Zion Defense (2003)",
+      "fallbackTitle": "The Matrix Reloaded",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 138
+    },
+    {
+      "tmdbId": 605,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        603,
+        604
+      ],
+      "timelineLabel": "Machine City Truce (2003)",
+      "fallbackTitle": "The Matrix Revolutions",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 129
+    },
+    {
+      "tmdbId": 624860,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "optional",
+      "essentialPrerequisites": [
+        603,
+        604,
+        605
+      ],
+      "timelineLabel": "60 Years Later (Io)",
+      "fallbackTitle": "The Matrix Resurrections",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 148
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

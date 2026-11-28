@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#070A0E"/>
+  <radialGradient id="al-glow" cx="72%" cy="48%" r="55%">
+    <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+    <stop offset="55%" stop-color="#064E3B" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#070A0E" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#al-glow)"/>
+  <g stroke="#34D399" opacity="0.3" stroke-width="1.5">
+    <ellipse cx="860" cy="315" rx="220" ry="110" transform="rotate(24 860 315)"/>
+    <ellipse cx="860" cy="315" rx="220" ry="110" transform="rotate(-24 860 315)"/>
+    <circle cx="860" cy="315" r="48"/>
+  </g>
+</svg>

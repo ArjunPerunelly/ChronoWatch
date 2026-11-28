@@ -1,0 +1,108 @@
+{
+  "slug": "a-nightmare-on-elm-street",
+  "name": "A Nightmare on Elm Street",
+  "description": "Enter Springwood’s dream world from Freddy Krueger’s original haunting and Dream Warriors through New Nightmare and Freddy vs. Jason.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 377,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1984 (1428 Elm Street)",
+      "fallbackTitle": "A Nightmare on Elm Street",
+      "fallbackYear": "1984",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 10014,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1985 (Jesse Walsh)",
+      "fallbackTitle": "A Nightmare on Elm Street Part 2: Freddy's Revenge",
+      "fallbackYear": "1985",
+      "fallbackRuntimeMinutes": 87
+    },
+    {
+      "tmdbId": 10072,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        377
+      ],
+      "timelineLabel": "1987 (Westin Hills)",
+      "fallbackTitle": "A Nightmare on Elm Street 3: Dream Warriors",
+      "fallbackYear": "1987",
+      "fallbackRuntimeMinutes": 96
+    },
+    {
+      "tmdbId": 10131,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1988",
+      "fallbackTitle": "A Nightmare on Elm Street 4: The Dream Master",
+      "fallbackYear": "1988",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 10160,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1989",
+      "fallbackTitle": "A Nightmare on Elm Street: The Dream Child",
+      "fallbackYear": "1989",
+      "fallbackRuntimeMinutes": 89
+    },
+    {
+      "tmdbId": 11284,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1991 (Springwood Finale)",
+      "fallbackTitle": "Freddy's Dead: The Final Nightmare",
+      "fallbackYear": "1991",
+      "fallbackRuntimeMinutes": 89
+    },
+    {
+      "tmdbId": 6466,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 7,
+      "isCanon": false,
+      "priority": "recommended",
+      "timelineLabel": "2003 (Crystal Lake Crossover)",
+      "fallbackTitle": "Freddy vs. Jason",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 97
+    },
+    {
+      "tmdbId": 11596,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 8,
+      "isCanon": false,
+      "priority": "recommended",
+      "timelineLabel": "1994 (Meta Reality)",
+      "fallbackTitle": "Wes Craven's New Nightmare",
+      "fallbackYear": "1994",
+      "fallbackRuntimeMinutes": 112
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

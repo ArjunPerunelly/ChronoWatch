@@ -1,0 +1,60 @@
+{
+  "slug": "the-mummy",
+  "name": "The Mummy",
+  "description": "Journey from Ancient Akkad in The Scorpion King to Rick O’Connell and Evelyn’s supernatural expeditions across Egypt and China.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 9334,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "3067 BC (Ancient Akkad)",
+      "fallbackTitle": "The Scorpion King",
+      "fallbackYear": "2002",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 564,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1926 (Hamunaptra)",
+      "fallbackTitle": "The Mummy",
+      "fallbackYear": "1999",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 1734,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        564
+      ],
+      "timelineLabel": "1933 (Ahm Shere)",
+      "fallbackTitle": "The Mummy Returns",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 1735,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1946 (China)",
+      "fallbackTitle": "The Mummy: Tomb of the Dragon Emperor",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 112
+    }
+  ],
+  "genre": "Action & Adventure"
+}

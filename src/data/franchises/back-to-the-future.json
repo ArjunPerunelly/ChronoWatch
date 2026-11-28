@@ -1,0 +1,52 @@
+{
+  "slug": "back-to-the-future",
+  "name": "Back to the Future",
+  "description": "Follow Marty McFly and Doc Brown’s continuous DeLorean adventure across 1955, 1985, 2015, and 1885 Hill Valley.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 105,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1985 -> 1955 (Hill Valley)",
+      "fallbackTitle": "Back to the Future",
+      "fallbackYear": "1985",
+      "fallbackRuntimeMinutes": 116
+    },
+    {
+      "tmdbId": 165,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        105
+      ],
+      "timelineLabel": "2015 -> Alt 1985 -> 1955",
+      "fallbackTitle": "Back to the Future Part II",
+      "fallbackYear": "1989",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 196,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        105,
+        165
+      ],
+      "timelineLabel": "1955 -> 1885 (Old West)",
+      "fallbackTitle": "Back to the Future Part III",
+      "fallbackYear": "1990",
+      "fallbackRuntimeMinutes": 118
+    }
+  ],
+  "genre": "Drama & Classics"
+}

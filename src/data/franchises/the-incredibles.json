@@ -1,0 +1,38 @@
+{
+  "slug": "the-incredibles",
+  "name": "The Incredibles",
+  "description": "Follow the Parr family seamlessly from Syndrome’s island to the Underminer’s immediate aftermath.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 9806,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Nomanisan Island",
+      "fallbackTitle": "The Incredibles",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 115
+    },
+    {
+      "tmdbId": 260513,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9806
+      ],
+      "timelineLabel": "Seconds Later (Underminer)",
+      "fallbackTitle": "Incredibles 2",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 118
+    }
+  ],
+  "genre": "Animation & Family"
+}

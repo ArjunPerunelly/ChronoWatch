@@ -1,0 +1,150 @@
+{
+  "slug": "wizarding-world",
+  "name": "Wizarding World",
+  "description": "Experience the magical timeline from Newt Scamander and Grindelwald's rise in the 1920s–1930s through Harry Potter's seven years at Hogwarts and the Battle of Hogwarts.",
+  "coverImage": "/covers/wizarding-world.svg",
+  "entries": [
+    {
+      "tmdbId": 259316,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1926 (New York)",
+      "fallbackTitle": "Fantastic Beasts and Where to Find Them",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 133
+    },
+    {
+      "tmdbId": 338952,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1927 (Paris)",
+      "fallbackTitle": "Fantastic Beasts: The Crimes of Grindelwald",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 134
+    },
+    {
+      "tmdbId": 338953,
+      "mediaType": "movie",
+      "releaseOrder": 11,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1932",
+      "fallbackTitle": "Fantastic Beasts: The Secrets of Dumbledore",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 142
+    },
+    {
+      "tmdbId": 671,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1991–1992 (Year 1)",
+      "fallbackTitle": "Harry Potter and the Philosopher's Stone",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 152
+    },
+    {
+      "tmdbId": 672,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1992–1993 (Year 2)",
+      "fallbackTitle": "Harry Potter and the Chamber of Secrets",
+      "fallbackYear": "2002",
+      "fallbackRuntimeMinutes": 161
+    },
+    {
+      "tmdbId": 673,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1993–1994 (Year 3)",
+      "fallbackTitle": "Harry Potter and the Prisoner of Azkaban",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 141
+    },
+    {
+      "tmdbId": 674,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1994–1995 (Year 4)",
+      "fallbackTitle": "Harry Potter and the Goblet of Fire",
+      "fallbackYear": "2005",
+      "fallbackRuntimeMinutes": 157
+    },
+    {
+      "tmdbId": 675,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1995–1996 (Year 5)",
+      "fallbackTitle": "Harry Potter and the Order of the Phoenix",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 138
+    },
+    {
+      "tmdbId": 767,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1996–1997 (Year 6)",
+      "fallbackTitle": "Harry Potter and the Half-Blood Prince",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 153
+    },
+    {
+      "tmdbId": 12444,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1997–1998 (Year 7, Part 1)",
+      "fallbackTitle": "Harry Potter and the Deathly Hallows: Part 1",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 146
+    },
+    {
+      "tmdbId": 12445,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 11,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        671,
+        672,
+        673,
+        674,
+        675,
+        767,
+        12444
+      ],
+      "timelineLabel": "1998 (Battle of Hogwarts)",
+      "fallbackTitle": "Harry Potter and the Deathly Hallows: Part 2",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 130
+    }
+  ],
+  "genre": "Drama & Classics"
+}

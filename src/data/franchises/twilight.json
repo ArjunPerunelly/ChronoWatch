@@ -1,0 +1,87 @@
+{
+  "slug": "twilight",
+  "name": "Twilight",
+  "description": "Follow Bella Swan and Edward Cullen in Forks from Twilight through New Moon, Eclipse, and Breaking Dawn.",
+  "coverImage": "/covers/drama.svg",
+  "entries": [
+    {
+      "tmdbId": 8966,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2005 (Forks, Washington)",
+      "fallbackTitle": "Twilight",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 122
+    },
+    {
+      "tmdbId": 18239,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        8966
+      ],
+      "timelineLabel": "2005–2006 (Volterra)",
+      "fallbackTitle": "The Twilight Saga: New Moon",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 24021,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        8966,
+        18239
+      ],
+      "timelineLabel": "2006 (Newborn Army)",
+      "fallbackTitle": "The Twilight Saga: Eclipse",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 50619,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        8966,
+        18239,
+        24021
+      ],
+      "timelineLabel": "2006 (Isle Esme)",
+      "fallbackTitle": "The Twilight Saga: Breaking Dawn - Part 1",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 117
+    },
+    {
+      "tmdbId": 50620,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        8966,
+        18239,
+        24021,
+        50619
+      ],
+      "timelineLabel": "2006–2007 (The Volturi)",
+      "fallbackTitle": "The Twilight Saga: Breaking Dawn - Part 2",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 115
+    }
+  ],
+  "genre": "Drama & Classics"
+}

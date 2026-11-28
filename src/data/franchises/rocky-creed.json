@@ -1,0 +1,153 @@
+{
+  "slug": "rocky-creed",
+  "name": "Rocky / Creed",
+  "description": "Step into the ring from Philadelphia in 1975 through Apollo Creed, Ivan Drago, Rocky Balboa, and Adonis Creed’s championship legacy.",
+  "coverImage": "/covers/drama.svg",
+  "entries": [
+    {
+      "tmdbId": 1366,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Rocky Saga",
+      "timelineLabel": "1975–1976 (Philadelphia)",
+      "fallbackTitle": "Rocky",
+      "fallbackYear": "1976",
+      "fallbackRuntimeMinutes": 120
+    },
+    {
+      "tmdbId": 1367,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Rocky Saga",
+      "essentialPrerequisites": [
+        1366
+      ],
+      "timelineLabel": "1976 (The Rematch)",
+      "fallbackTitle": "Rocky II",
+      "fallbackYear": "1979",
+      "fallbackRuntimeMinutes": 119
+    },
+    {
+      "tmdbId": 1371,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Rocky Saga",
+      "essentialPrerequisites": [
+        1366,
+        1367
+      ],
+      "timelineLabel": "1981 (Clubber Lang)",
+      "fallbackTitle": "Rocky III",
+      "fallbackYear": "1982",
+      "fallbackRuntimeMinutes": 99
+    },
+    {
+      "tmdbId": 1374,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Rocky Saga",
+      "essentialPrerequisites": [
+        1366,
+        1371
+      ],
+      "timelineLabel": "1985 (Moscow / Ivan Drago)",
+      "fallbackTitle": "Rocky IV",
+      "fallbackYear": "1985",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 1375,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Rocky Saga",
+      "timelineLabel": "1990 (Tommy Gunn)",
+      "fallbackTitle": "Rocky V",
+      "fallbackYear": "1990",
+      "fallbackRuntimeMinutes": 104
+    },
+    {
+      "tmdbId": 1246,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Rocky Saga",
+      "essentialPrerequisites": [
+        1366
+      ],
+      "timelineLabel": "2006 (Mason Dixon)",
+      "fallbackTitle": "Rocky Balboa",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 102
+    },
+    {
+      "tmdbId": 312221,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Creed Trilogy",
+      "essentialPrerequisites": [
+        1366,
+        1374,
+        1246
+      ],
+      "timelineLabel": "2015 (Adonis Creed)",
+      "fallbackTitle": "Creed",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 133
+    },
+    {
+      "tmdbId": 480530,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Creed Trilogy",
+      "essentialPrerequisites": [
+        1374,
+        312221
+      ],
+      "timelineLabel": "2018 (Viktor Drago)",
+      "fallbackTitle": "Creed II",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 130
+    },
+    {
+      "tmdbId": 677179,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Creed Trilogy",
+      "essentialPrerequisites": [
+        312221,
+        480530
+      ],
+      "timelineLabel": "2023 (Damian Anderson)",
+      "fallbackTitle": "Creed III",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 116
+    }
+  ],
+  "genre": "Drama & Classics"
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "kung-fu-panda",
+  "name": "Kung Fu Panda",
+  "description": "Train with Po and the Furious Five from the Jade Palace and Lord Shen to the Spirit Realm and Chameleon.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 9502,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "The Dragon Warrior",
+      "fallbackTitle": "Kung Fu Panda",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 49444,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9502
+      ],
+      "timelineLabel": "Gongmen City",
+      "fallbackTitle": "Kung Fu Panda 2",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 140300,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9502,
+        49444
+      ],
+      "timelineLabel": "Panda Village & Kai",
+      "fallbackTitle": "Kung Fu Panda 3",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 95
+    },
+    {
+      "tmdbId": 1011985,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9502,
+        49444,
+        140300
+      ],
+      "timelineLabel": "Juniper City",
+      "fallbackTitle": "Kung Fu Panda 4",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 94
+    }
+  ],
+  "genre": "Animation & Family"
+}

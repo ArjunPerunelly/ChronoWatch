@@ -1,0 +1,36 @@
+{
+  "slug": "wonder-woman",
+  "name": "Wonder Woman",
+  "description": "Diana Prince’s solo adventures across World War I and 1984 before joining the Justice League.",
+  "coverImage": "/covers/dc.svg",
+  "entries": [
+    {
+      "tmdbId": 297762,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1918 (Themyscira & WWI)",
+      "fallbackTitle": "Wonder Woman",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 141
+    },
+    {
+      "tmdbId": 464052,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        297762
+      ],
+      "timelineLabel": "1984 (Cold War)",
+      "fallbackTitle": "Wonder Woman 1984",
+      "fallbackYear": "2020",
+      "fallbackRuntimeMinutes": 151
+    }
+  ],
+  "genre": "Superhero"
+}

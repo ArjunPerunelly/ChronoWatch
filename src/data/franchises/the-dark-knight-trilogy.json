@@ -1,0 +1,52 @@
+{
+  "slug": "the-dark-knight-trilogy",
+  "name": "The Dark Knight Trilogy",
+  "description": "Christopher Nolan’s grounded Gotham trilogy following Bruce Wayne from the League of Shadows to the Joker and Bane.",
+  "coverImage": "/covers/dc.svg",
+  "entries": [
+    {
+      "tmdbId": 272,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Year 1 (2005)",
+      "fallbackTitle": "Batman Begins",
+      "fallbackYear": "2005",
+      "fallbackRuntimeMinutes": 140
+    },
+    {
+      "tmdbId": 155,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        272
+      ],
+      "timelineLabel": "The Escalation (2008)",
+      "fallbackTitle": "The Dark Knight",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 152
+    },
+    {
+      "tmdbId": 49026,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        272,
+        155
+      ],
+      "timelineLabel": "8 Years Later (2016)",
+      "fallbackTitle": "The Dark Knight Rises",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 165
+    }
+  ],
+  "genre": "Superhero"
+}

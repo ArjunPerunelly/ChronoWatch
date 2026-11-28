@@ -1,0 +1,60 @@
+{
+  "slug": "jaws",
+  "name": "Jaws",
+  "description": "Patrol Amity Island and beyond from Chief Brody’s original shark hunt through Jaws 2, 3-D, and The Revenge.",
+  "coverImage": "/covers/drama.svg",
+  "entries": [
+    {
+      "tmdbId": 578,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1975 (Amity Island)",
+      "fallbackTitle": "Jaws",
+      "fallbackYear": "1975",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 579,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        578
+      ],
+      "timelineLabel": "1978 (Amity Island)",
+      "fallbackTitle": "Jaws 2",
+      "fallbackYear": "1978",
+      "fallbackRuntimeMinutes": 116
+    },
+    {
+      "tmdbId": 17692,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1983 (SeaWorld)",
+      "fallbackTitle": "Jaws 3-D",
+      "fallbackYear": "1983",
+      "fallbackRuntimeMinutes": 99
+    },
+    {
+      "tmdbId": 580,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1987 (Bahamas)",
+      "fallbackTitle": "Jaws: The Revenge",
+      "fallbackYear": "1987",
+      "fallbackRuntimeMinutes": 89
+    }
+  ],
+  "genre": "Drama & Classics"
+}

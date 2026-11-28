@@ -1,0 +1,141 @@
+{
+  "slug": "star-trek",
+  "name": "Star Trek",
+  "description": "Warp through the Prime Timeline (Strange New Worlds, Enterprise classics, First Contact) and the Kelvin Timeline reboot films.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 103516,
+      "mediaType": "tv",
+      "releaseOrder": 9,
+      "chronologicalOrder": 1,
+      "season": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Prime Timeline",
+      "timelineLabel": "2259 (Prime Timeline)",
+      "fallbackTitle": "Star Trek: Strange New Worlds",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 530
+    },
+    {
+      "tmdbId": 152,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Original Cast Films",
+      "timelineLabel": "2270s (Prime Timeline)",
+      "fallbackTitle": "Star Trek: The Motion Picture",
+      "fallbackYear": "1979",
+      "fallbackRuntimeMinutes": 132
+    },
+    {
+      "tmdbId": 154,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Original Cast Films",
+      "timelineLabel": "2285 (Prime Timeline)",
+      "fallbackTitle": "Star Trek II: The Wrath of Khan",
+      "fallbackYear": "1982",
+      "fallbackRuntimeMinutes": 113
+    },
+    {
+      "tmdbId": 157,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Original Cast Films",
+      "essentialPrerequisites": [
+        154
+      ],
+      "timelineLabel": "2285 (Prime Timeline)",
+      "fallbackTitle": "Star Trek III: The Search for Spock",
+      "fallbackYear": "1984",
+      "fallbackRuntimeMinutes": 105
+    },
+    {
+      "tmdbId": 168,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Original Cast Films",
+      "essentialPrerequisites": [
+        154,
+        157
+      ],
+      "timelineLabel": "2286 -> 1986 (Prime Timeline)",
+      "fallbackTitle": "Star Trek IV: The Voyage Home",
+      "fallbackYear": "1986",
+      "fallbackRuntimeMinutes": 119
+    },
+    {
+      "tmdbId": 199,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Next Generation",
+      "timelineLabel": "2373 -> 2063 (First Contact)",
+      "fallbackTitle": "Star Trek: First Contact",
+      "fallbackYear": "1996",
+      "fallbackRuntimeMinutes": 111
+    },
+    {
+      "tmdbId": 13475,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Kelvin Timeline",
+      "timelineLabel": "2258 (Kelvin Timeline Fork)",
+      "fallbackTitle": "Star Trek",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 54138,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Kelvin Timeline",
+      "essentialPrerequisites": [
+        13475
+      ],
+      "timelineLabel": "2259 (Kelvin Timeline)",
+      "fallbackTitle": "Star Trek Into Darkness",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 132
+    },
+    {
+      "tmdbId": 188927,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Kelvin Timeline",
+      "essentialPrerequisites": [
+        13475,
+        54138
+      ],
+      "timelineLabel": "2263 (Kelvin Timeline)",
+      "fallbackTitle": "Star Trek Beyond",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 122
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

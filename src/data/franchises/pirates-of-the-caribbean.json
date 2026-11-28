@@ -1,0 +1,81 @@
+{
+  "slug": "pirates-of-the-caribbean",
+  "name": "Pirates of the Caribbean",
+  "description": "Set sail with Captain Jack Sparrow across the Caribbean from the Aztec gold curse and Davy Jones' locker to the Trident of Poseidon.",
+  "coverImage": "/covers/pirates.svg",
+  "entries": [
+    {
+      "tmdbId": 22,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1720s",
+      "fallbackTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 143
+    },
+    {
+      "tmdbId": 58,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        22
+      ],
+      "timelineLabel": "1720s",
+      "fallbackTitle": "Pirates of the Caribbean: Dead Man's Chest",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 151
+    },
+    {
+      "tmdbId": 285,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        22,
+        58
+      ],
+      "timelineLabel": "1720s",
+      "fallbackTitle": "Pirates of the Caribbean: At World's End",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 169
+    },
+    {
+      "tmdbId": 1865,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1750",
+      "fallbackTitle": "Pirates of the Caribbean: On Stranger Tides",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 137
+    },
+    {
+      "tmdbId": 166426,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        22,
+        58,
+        285
+      ],
+      "timelineLabel": "1751",
+      "fallbackTitle": "Pirates of the Caribbean: Dead Men Tell No Tales",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 129
+    }
+  ],
+  "genre": "Action & Adventure"
+}

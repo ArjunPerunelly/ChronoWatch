@@ -1,0 +1,102 @@
+{
+  "slug": "shrek",
+  "name": "Shrek",
+  "description": "Visit Far Far Away in timeline order—starting with Puss in Boots’ origin before Shrek 1–4 and The Last Wish.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 417859,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "Pre-Shrek (San Ricardo)",
+      "fallbackTitle": "Puss in Boots",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 808,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "The Swamp & Duloc",
+      "fallbackTitle": "Shrek",
+      "fallbackYear": "2001",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 809,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        808
+      ],
+      "timelineLabel": "Far Far Away",
+      "fallbackTitle": "Shrek 2",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 810,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        808,
+        809
+      ],
+      "timelineLabel": "Worcestershire Academy",
+      "fallbackTitle": "Shrek the Third",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 10192,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        808,
+        809
+      ],
+      "timelineLabel": "Rumpelstiltskin’s Alternate Reality",
+      "fallbackTitle": "Shrek Forever After",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 315162,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        809,
+        417859
+      ],
+      "timelineLabel": "The Wishing Star (Post-Shrek 4)",
+      "fallbackTitle": "Puss in Boots: The Last Wish",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 102
+    }
+  ],
+  "genre": "Animation & Family"
+}

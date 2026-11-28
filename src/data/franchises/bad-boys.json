@@ -1,0 +1,69 @@
+{
+  "slug": "bad-boys",
+  "name": "Bad Boys",
+  "description": "Ride with Miami PD Detectives Mike Lowrey and Marcus Burnett from 1995 through Bad Boys for Life and Ride or Die.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 9737,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1995 (Miami)",
+      "fallbackTitle": "Bad Boys",
+      "fallbackYear": "1995",
+      "fallbackRuntimeMinutes": 119
+    },
+    {
+      "tmdbId": 8961,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9737
+      ],
+      "timelineLabel": "2003 (Cuba & Miami)",
+      "fallbackTitle": "Bad Boys II",
+      "fallbackYear": "2003",
+      "fallbackRuntimeMinutes": 147
+    },
+    {
+      "tmdbId": 38700,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9737,
+        8961
+      ],
+      "timelineLabel": "2020 (AMMO Squad)",
+      "fallbackTitle": "Bad Boys for Life",
+      "fallbackYear": "2020",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 573435,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9737,
+        8961,
+        38700
+      ],
+      "timelineLabel": "2024 (Fugitives)",
+      "fallbackTitle": "Bad Boys: Ride or Die",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 115
+    }
+  ],
+  "genre": "Drama & Classics"
+}

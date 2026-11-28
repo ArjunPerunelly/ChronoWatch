@@ -1,0 +1,81 @@
+{
+  "slug": "the-hunger-games",
+  "name": "The Hunger Games",
+  "description": "Walk through Panem’s history from the 10th Hunger Games in The Ballad of Songbirds & Snakes to Katniss Everdeen’s rebellion.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 695721,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "10th Hunger Games (64 Years Prior)",
+      "fallbackTitle": "The Hunger Games: The Ballad of Songbirds & Snakes",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 157
+    },
+    {
+      "tmdbId": 70160,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "74th Hunger Games",
+      "fallbackTitle": "The Hunger Games",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 142
+    },
+    {
+      "tmdbId": 101299,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        70160
+      ],
+      "timelineLabel": "75th Hunger Games (Quarter Quell)",
+      "fallbackTitle": "The Hunger Games: Catching Fire",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 146
+    },
+    {
+      "tmdbId": 131631,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        70160,
+        101299
+      ],
+      "timelineLabel": "District 13 Uprising",
+      "fallbackTitle": "The Hunger Games: Mockingjay - Part 1",
+      "fallbackYear": "2014",
+      "fallbackRuntimeMinutes": 123
+    },
+    {
+      "tmdbId": 131634,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        70160,
+        101299,
+        131631
+      ],
+      "timelineLabel": "Fall of the Capitol",
+      "fallbackTitle": "The Hunger Games: Mockingjay - Part 2",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 137
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

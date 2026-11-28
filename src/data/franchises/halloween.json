@@ -1,0 +1,120 @@
+{
+  "slug": "halloween",
+  "name": "Halloween",
+  "description": "Navigate Michael Myers’ branching Haddonfield timelines across the 1978 original, the Thorn/H20 continuity, and David Gordon Green’s 2018 trilogy.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 948,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Shared Origin",
+      "timelineLabel": "Oct 31, 1978 (Haddonfield)",
+      "fallbackTitle": "Halloween",
+      "fallbackYear": "1978",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 11281,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": false,
+      "priority": "recommended",
+      "category": "Original / H20 Branch",
+      "essentialPrerequisites": [
+        948
+      ],
+      "timelineLabel": "Oct 31, 1978 (Same Night)",
+      "fallbackTitle": "Halloween II",
+      "fallbackYear": "1981",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 11357,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": false,
+      "priority": "optional",
+      "category": "Thorn Branch",
+      "timelineLabel": "1988 (Jamie Lloyd)",
+      "fallbackTitle": "Halloween 4: The Return of Michael Myers",
+      "fallbackYear": "1988",
+      "fallbackRuntimeMinutes": 88
+    },
+    {
+      "tmdbId": 11675,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": false,
+      "priority": "recommended",
+      "category": "Original / H20 Branch",
+      "essentialPrerequisites": [
+        948,
+        11281
+      ],
+      "timelineLabel": "1998 (20 Years Later)",
+      "fallbackTitle": "Halloween H20: 20 Years Later",
+      "fallbackYear": "1998",
+      "fallbackRuntimeMinutes": 86
+    },
+    {
+      "tmdbId": 424139,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "2018 Reboot Trilogy",
+      "essentialPrerequisites": [
+        948
+      ],
+      "timelineLabel": "2018 (40 Years After 1978)",
+      "notes": "Direct sequel to 1978 Halloween, erasing all earlier sequels.",
+      "fallbackTitle": "Halloween",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 610253,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "2018 Reboot Trilogy",
+      "essentialPrerequisites": [
+        948,
+        424139
+      ],
+      "timelineLabel": "2018 (Same Night)",
+      "fallbackTitle": "Halloween Kills",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 105
+    },
+    {
+      "tmdbId": 616820,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "2018 Reboot Trilogy",
+      "essentialPrerequisites": [
+        948,
+        424139,
+        610253
+      ],
+      "timelineLabel": "2022 (4 Years Later)",
+      "fallbackTitle": "Halloween Ends",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 111
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

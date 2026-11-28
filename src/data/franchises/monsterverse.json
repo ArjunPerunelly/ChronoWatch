@@ -1,0 +1,113 @@
+{
+  "slug": "monsterverse",
+  "name": "MonsterVerse",
+  "description": "Follow Legendary's Titan chronology from 1950s Monarch expeditions and Skull Island in 1973 to Godzilla's awakening, Hollow Earth, and The New Empire.",
+  "coverImage": "/covers/monsterverse.svg",
+  "posterMovieId": 399566,
+  "entries": [
+    {
+      "tmdbId": 293167,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1973 (1944 Prologue)",
+      "notes": "Stay for the post-credits scene teasing King Ghidorah, Rodan, and Mothra.",
+      "fallbackTitle": "Kong: Skull Island",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 118
+    },
+    {
+      "tmdbId": 117678,
+      "mediaType": "tv",
+      "releaseOrder": 5,
+      "chronologicalOrder": 2,
+      "season": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "1993",
+      "fallbackTitle": "Skull Island",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 184
+    },
+    {
+      "tmdbId": 124905,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2014 (1954 / 1999 Prologues)",
+      "fallbackTitle": "Godzilla",
+      "fallbackYear": "2014",
+      "fallbackRuntimeMinutes": 123
+    },
+    {
+      "tmdbId": 202411,
+      "mediaType": "tv",
+      "releaseOrder": 6,
+      "chronologicalOrder": 4,
+      "season": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1950s & 2015 (Post-G-Day)",
+      "notes": "Bridges the 1950s founding of Monarch with the immediate aftermath of 2014's Godzilla.",
+      "fallbackTitle": "Monarch: Legacy of Monsters",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 460
+    },
+    {
+      "tmdbId": 373571,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        293167,
+        124905
+      ],
+      "timelineLabel": "2019",
+      "fallbackTitle": "Godzilla: King of the Monsters",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 132
+    },
+    {
+      "tmdbId": 399566,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        293167,
+        124905,
+        373571
+      ],
+      "timelineLabel": "2024",
+      "fallbackTitle": "Godzilla vs. Kong",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 113
+    },
+    {
+      "tmdbId": 823464,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        293167,
+        373571,
+        399566
+      ],
+      "timelineLabel": "2027",
+      "fallbackTitle": "Godzilla x Kong: The New Empire",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 115
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

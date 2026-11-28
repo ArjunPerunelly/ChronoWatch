@@ -1,0 +1,52 @@
+{
+  "slug": "the-boss-baby",
+  "name": "The Boss Baby",
+  "description": "Follow Ted and Tim Templeton from Baby Corp’s original mission and Back in Business to Family Business.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 295693,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Childhood (Baby Corp)",
+      "fallbackTitle": "The Boss Baby",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 97
+    },
+    {
+      "tmdbId": 77606,
+      "mediaType": "tv",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "season": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "Between Films (Series)",
+      "fallbackTitle": "The Boss Baby: Back in Business",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 312
+    },
+    {
+      "tmdbId": 459151,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        295693
+      ],
+      "timelineLabel": "30 Years Later (Adults)",
+      "fallbackTitle": "The Boss Baby: Family Business",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 107
+    }
+  ],
+  "genre": "Animation & Family"
+}

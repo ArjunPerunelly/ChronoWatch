@@ -1,0 +1,137 @@
+{
+  "slug": "spider-man",
+  "name": "Spider-Man Multiverse",
+  "description": "Swing through Sam Raimi's trilogy, Marc Webb's Amazing Spider-Man films, Sony's Venom trilogy, and the animated Spider-Verse saga.",
+  "coverImage": "/covers/spider-man.svg",
+  "entries": [
+    {
+      "tmdbId": 557,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Earth-96283 (2002)",
+      "fallbackTitle": "Spider-Man",
+      "fallbackYear": "2002",
+      "fallbackRuntimeMinutes": 121
+    },
+    {
+      "tmdbId": 558,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        557
+      ],
+      "timelineLabel": "Earth-96283 (2004)",
+      "fallbackTitle": "Spider-Man 2",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 559,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "Earth-96283 (2005)",
+      "fallbackTitle": "Spider-Man 3",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 139
+    },
+    {
+      "tmdbId": 1930,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Earth-120703 (2012)",
+      "fallbackTitle": "The Amazing Spider-Man",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 136
+    },
+    {
+      "tmdbId": 102382,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "Earth-120703 (2014)",
+      "fallbackTitle": "The Amazing Spider-Man 2",
+      "fallbackYear": "2014",
+      "fallbackRuntimeMinutes": 142
+    },
+    {
+      "tmdbId": 335983,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "Earth-688 (2018)",
+      "fallbackTitle": "Venom",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 112
+    },
+    {
+      "tmdbId": 580489,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 7,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "Earth-688 (2021)",
+      "fallbackTitle": "Venom: Let There Be Carnage",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 97
+    },
+    {
+      "tmdbId": 912649,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 8,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "Earth-688 (2024)",
+      "fallbackTitle": "Venom: The Last Dance",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 109
+    },
+    {
+      "tmdbId": 324857,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Earth-1610B (Spider-Verse)",
+      "fallbackTitle": "Spider-Man: Into the Spider-Verse",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 117
+    },
+    {
+      "tmdbId": 569094,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        324857
+      ],
+      "timelineLabel": "Multiverse (Spider-Society)",
+      "fallbackTitle": "Spider-Man: Across the Spider-Verse",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 140
+    }
+  ],
+  "genre": "Superhero"
+}

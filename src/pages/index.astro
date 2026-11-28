@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import FranchiseBrowser from '../components/FranchiseBrowser';
-import TmdbSetupBanner from '../components/TmdbSetupBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { enrichFranchise } from '../lib/tmdb';
 
@@ -12,25 +11,19 @@ const enrichedFranchises = await Promise.all(
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((franchise) => enrichFranchise(franchise)),
 );
-
-const firstProblemStatus =
-  enrichedFranchises.find((f) => !f.tmdbStatus.configured || f.tmdbStatus.errorMessage)?.tmdbStatus ??
-  enrichedFranchises[0]?.tmdbStatus;
 ---
 
 <Layout>
-  <div class="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-12">
-    <section class="max-w-3xl space-y-3">
-      <h1 class="font-display text-3xl font-bold tracking-tight text-[#f3f5f8] sm:text-5xl">
+  <div class="mx-auto max-w-[1600px] space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+    <section class="max-w-4xl space-y-2.5">
+      <h1 class="text-balance font-display text-3xl font-bold tracking-tight text-[#f3f5f8] sm:text-4xl lg:text-5xl">
         Watch every universe in the order it belongs.
       </h1>
-      <p class="max-w-[65ch] text-base leading-relaxed text-[#a1abbe] sm:text-lg">
+      <p class="max-w-[65ch] text-sm leading-relaxed text-[#b0bacd] sm:text-base">
         Compare chronological timelines against theatrical release order, track every movie, series,
         and episode arc locally, and keep spoilers blurred until you are ready.
       </p>
     </section>
-
-    {firstProblemStatus && <TmdbSetupBanner status={firstProblemStatus} />}
 
     <FranchiseBrowser client:load franchises={enrichedFranchises} />
   </div>

@@ -1,0 +1,94 @@
+{
+  "slug": "evil-dead",
+  "name": "Evil Dead",
+  "description": "Follow the Necronomicon Ex-Mortis from Ash Williams’ cabin horrors and medieval Army of Darkness to Ash vs Evil Dead and Evil Dead Rise.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 764,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1981 (The Cabin)",
+      "fallbackTitle": "The Evil Dead",
+      "fallbackYear": "1983",
+      "fallbackRuntimeMinutes": 85
+    },
+    {
+      "tmdbId": 765,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        764
+      ],
+      "timelineLabel": "1987 (Cabin / Portal)",
+      "fallbackTitle": "Evil Dead II",
+      "fallbackYear": "1987",
+      "fallbackRuntimeMinutes": 84
+    },
+    {
+      "tmdbId": 766,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        764,
+        765
+      ],
+      "timelineLabel": "1300 AD (Medieval England)",
+      "fallbackTitle": "Army of Darkness",
+      "fallbackYear": "1992",
+      "fallbackRuntimeMinutes": 81
+    },
+    {
+      "tmdbId": 62264,
+      "mediaType": "tv",
+      "releaseOrder": 5,
+      "chronologicalOrder": 4,
+      "season": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        764,
+        765,
+        766
+      ],
+      "timelineLabel": "30 Years Later (Elk Grove)",
+      "fallbackTitle": "Ash vs Evil Dead",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 300
+    },
+    {
+      "tmdbId": 109428,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2013 (New Book)",
+      "fallbackTitle": "Evil Dead",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 713704,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2023 (Los Angeles High-Rise)",
+      "fallbackTitle": "Evil Dead Rise",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 96
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

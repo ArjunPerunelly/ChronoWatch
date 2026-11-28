@@ -1,0 +1,121 @@
+{
+  "slug": "mission-impossible",
+  "name": "Mission: Impossible",
+  "description": "Follow Ethan Hunt and the IMF from the 1996 Prague NOC list betrayal through Ghost Protocol, Fallout, Dead Reckoning, and The Final Reckoning.",
+  "coverImage": "/covers/mission.svg",
+  "entries": [
+    {
+      "tmdbId": 954,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1996",
+      "fallbackTitle": "Mission: Impossible",
+      "fallbackYear": "1996",
+      "fallbackRuntimeMinutes": 110
+    },
+    {
+      "tmdbId": 955,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2000",
+      "fallbackTitle": "Mission: Impossible II",
+      "fallbackYear": "2000",
+      "fallbackRuntimeMinutes": 123
+    },
+    {
+      "tmdbId": 956,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2006",
+      "fallbackTitle": "Mission: Impossible III",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 126
+    },
+    {
+      "tmdbId": 56292,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2011",
+      "fallbackTitle": "Mission: Impossible - Ghost Protocol",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 133
+    },
+    {
+      "tmdbId": 177677,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2015",
+      "fallbackTitle": "Mission: Impossible - Rogue Nation",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 131
+    },
+    {
+      "tmdbId": 353081,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        956,
+        177677
+      ],
+      "timelineLabel": "2018",
+      "fallbackTitle": "Mission: Impossible - Fallout",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 147
+    },
+    {
+      "tmdbId": 575264,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        954,
+        177677,
+        353081
+      ],
+      "timelineLabel": "2023 (The Entity)",
+      "fallbackTitle": "Mission: Impossible - Dead Reckoning Part One",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 164
+    },
+    {
+      "tmdbId": 575265,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        954,
+        956,
+        177677,
+        353081,
+        575264
+      ],
+      "timelineLabel": "2025 (Finale)",
+      "fallbackTitle": "Mission: Impossible - The Final Reckoning",
+      "fallbackYear": "2025",
+      "fallbackRuntimeMinutes": 169
+    }
+  ],
+  "genre": "Action & Adventure"
+}

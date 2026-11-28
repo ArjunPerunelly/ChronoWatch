@@ -1,0 +1,77 @@
+{
+  "slug": "the-lion-king",
+  "name": "The Lion King",
+  "description": "Experience Pride Rock from Mufasa’s rise to Simba’s Pride and Timon & Pumbaa’s retelling.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 762509,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "Mufasa’s Rise (Prequel)",
+      "fallbackTitle": "Mufasa: The Lion King",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 118
+    },
+    {
+      "tmdbId": 8587,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "The Circle of Life (1994)",
+      "fallbackTitle": "The Lion King",
+      "fallbackYear": "1994",
+      "fallbackRuntimeMinutes": 89
+    },
+    {
+      "tmdbId": 11430,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "Parallel POV (Timon & Pumbaa)",
+      "fallbackTitle": "The Lion King 1½",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 77
+    },
+    {
+      "tmdbId": 9732,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        8587
+      ],
+      "timelineLabel": "Kiara & Kovu",
+      "fallbackTitle": "The Lion King II: Simba's Pride",
+      "fallbackYear": "1998",
+      "fallbackRuntimeMinutes": 81
+    },
+    {
+      "tmdbId": 420818,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": false,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "2019 Photorealistic Remake",
+      "fallbackTitle": "The Lion King",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 118
+    }
+  ],
+  "genre": "Animation & Family"
+}

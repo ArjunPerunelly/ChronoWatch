@@ -1,0 +1,99 @@
+{
+  "slug": "despicable-me",
+  "name": "Despicable Me / Minions",
+  "description": "Follow Gru and the Minions chronologically—from 1968 Villain-Con and 1976 San Francisco through Despicable Me 1–4.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 211672,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "1968 (Scarlet Overkill)",
+      "fallbackTitle": "Minions",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 91
+    },
+    {
+      "tmdbId": 438148,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "recommended",
+      "timelineLabel": "1976 (Young Gru & Vicious 6)",
+      "fallbackTitle": "Minions: The Rise of Gru",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 87
+    },
+    {
+      "tmdbId": 20352,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Present (Vector & Moon Heist)",
+      "fallbackTitle": "Despicable Me",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 95
+    },
+    {
+      "tmdbId": 93456,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        20352
+      ],
+      "timelineLabel": "Anti-Villain League",
+      "fallbackTitle": "Despicable Me 2",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 98
+    },
+    {
+      "tmdbId": 324852,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        20352,
+        93456
+      ],
+      "timelineLabel": "Dru & Balthazar Bratt",
+      "fallbackTitle": "Despicable Me 3",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 519182,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        20352,
+        93456,
+        324852
+      ],
+      "timelineLabel": "Gru Jr. & Mega Minions",
+      "fallbackTitle": "Despicable Me 4",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 94
+    }
+  ],
+  "genre": "Animation & Family"
+}

@@ -1,18 +1,22 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
+  ArrowUp,
   Calendar,
   Check,
   Clock,
-  ExternalLink,
   Eye,
   EyeOff,
   Film,
   Flag,
   Info,
+  Layers,
+  Play,
   RotateCcw,
+  Search,
   Sparkles,
   Tv,
+  X,
 } from 'lucide-react';
 import { formatDuration } from '../lib/format';
 import type { EnrichedFranchise, WatchPriority } from '../lib/types';
@@ -31,15 +35,15 @@ const PRIORITY_BADGE_STYLES: Record<
 > = {
   essential: {
     label: 'Essential',
-    className: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200',
+    className: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200',
   },
   recommended: {
     label: 'Recommended',
-    className: 'border-sky-400/25 bg-sky-500/10 text-sky-200',
+    className: 'border-sky-400/30 bg-sky-500/10 text-sky-200',
   },
   optional: {
     label: 'Optional',
-    className: 'border-white/[0.12] bg-white/[0.04] text-[#a1abbe]',
+    className: 'border-white/[0.14] bg-white/[0.05] text-[#b0bacd]',
   },
 };
 
@@ -85,13 +89,22 @@ function readScopeFromUrl(highlightKey: string | null): TimelineScope {
   return params.get('scope') === 'franchise' ? 'franchise' : 'path';
 }
 
+function readCategoryFromUrl(): string {
+  if (typeof window === 'undefined') return 'all';
+  const params = new URLSearchParams(window.location.search);
+  return params.get('category') || 'all';
+}
+
 export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps) {
   const [orderMode, setOrderMode] = useState<OrderMode>('chronological');
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('essential');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [scope, setScope] = useState<TimelineScope>('franchise');
   const [highlightedKey, setHighlightedKey] = useState<string | null>(null);
+  const [titleQuery, setTitleQuery] = useState('');
   const [watchedKeys, setWatchedKeys] = useState<string[]>([]);
   const [hasHydratedStorage, setHasHydratedStorage] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const [showNonCanon, setShowNonCanon] = useState(true);
   const [showShorts, setShowShorts] = useState(true);
@@ -104,16 +117,28 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
   // Sync initial URL query params and localStorage state on client mount
   useEffect(() => {
     const initialHighlight = readHighlightFromUrl();
+    const initialCategory = readCategoryFromUrl();
     setOrderMode(readOrderFromUrl());
     setHighlightedKey(initialHighlight);
-    setPriorityFilter(readPriorityFromUrl(franchise.entries, initialHighlight));
+    setSelectedCategory(initialCategory);
+    setPriorityFilter(
+      initialCategory !== 'all'
+        ? 'all'
+        : readPriorityFromUrl(franchise.entries, initialHighlight),
+    );
     setScope(readScopeFromUrl(initialHighlight));
 
     const handlePopState = () => {
       const nextHighlight = readHighlightFromUrl();
+      const nextCategory = readCategoryFromUrl();
       setOrderMode(readOrderFromUrl());
       setHighlightedKey(nextHighlight);
-      setPriorityFilter(readPriorityFromUrl(franchise.entries, nextHighlight));
+      setSelectedCategory(nextCategory);
+      setPriorityFilter(
+        nextCategory !== 'all'
+          ? 'all'
+          : readPriorityFromUrl(franchise.entries, nextHighlight),
+      );
       setScope(readScopeFromUrl(nextHighlight));
     };
     window.addEventListener('popstate', handlePopState);
@@ -138,6 +163,15 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
 
     return () => window.removeEventListener('popstate', handlePopState);
   }, [storageKey, franchise.entries]);
+
+  // Show quick back-to-top button once scrolled down long lists
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 520);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Persist watched keys to localStorage after hydration
   useEffect(() => {
@@ -197,6 +231,30 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
           url.searchParams.delete('priority');
         } else {
           url.searchParams.set('priority', nextPriority);
+          if (scope === 'path') {
+            url.searchParams.set('scope', 'franchise');
+          }
+        }
+        window.history.replaceState(null, '', url.toString());
+      }
+    },
+    [scope],
+  );
+
+  const handleCategoryChange = useCallback(
+    (nextCategory: string) => {
+      setSelectedCategory(nextCategory);
+      if (nextCategory !== 'all') {
+        setScope('franchise');
+        setPriorityFilter('all');
+      }
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        if (nextCategory === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', nextCategory);
+          url.searchParams.set('priority', 'all');
           if (scope === 'path') {
             url.searchParams.set('scope', 'franchise');
           }
@@ -292,8 +350,21 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
     return keys;
   }, [highlightedTarget, franchise.entries]);
 
+  const categoryTabs = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const entry of franchise.entries) {
+      if (entry.category) {
+        counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
+  }, [franchise.entries]);
+
+  const normalizedTitleQuery = titleQuery.trim().toLowerCase();
+
   const filteredEntries = useMemo(() => {
     return franchise.entries.filter((entry) => {
+      if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
       if (scope === 'path' && pathEntryKeys) {
         if (!pathEntryKeys.has(entry.entryKey)) return false;
       } else {
@@ -303,16 +374,26 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
       if (!showNonCanon && !entry.isCanon) return false;
       if (!showShorts && entry.isShort) return false;
       if (!showAnimated && entry.isAnimated) return false;
+      if (
+        normalizedTitleQuery &&
+        !entry.displayTitle.toLowerCase().includes(normalizedTitleQuery) &&
+        !entry.title.toLowerCase().includes(normalizedTitleQuery) &&
+        !entry.timelineLabel.toLowerCase().includes(normalizedTitleQuery)
+      ) {
+        return false;
+      }
       return true;
     });
   }, [
     franchise.entries,
+    selectedCategory,
     scope,
     pathEntryKeys,
     priorityFilter,
     showNonCanon,
     showShorts,
     showAnimated,
+    normalizedTitleQuery,
   ]);
 
   const sortedEntries = useMemo(() => {
@@ -322,6 +403,11 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
         : a.releaseOrder - b.releaseOrder,
     );
   }, [filteredEntries, orderMode]);
+
+  const firstUnwatchedKey = useMemo(() => {
+    if (watchedKeys.length === 0) return sortedEntries[0]?.entryKey ?? null;
+    return sortedEntries.find((entry) => !watchedSet.has(entry.entryKey))?.entryKey ?? null;
+  }, [sortedEntries, watchedKeys.length, watchedSet]);
 
   const progressStats = useMemo(() => {
     const totalVisible = sortedEntries.length;
@@ -365,15 +451,19 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
 
   const resetFilters = useCallback(() => {
     setScope('franchise');
+    setTitleQuery('');
+    handleCategoryChange('all');
     handlePriorityChange('all');
     setShowNonCanon(true);
     setShowShorts(true);
     setShowAnimated(true);
-  }, [handlePriorityChange]);
+  }, [handleCategoryChange, handlePriorityChange]);
 
   const hasActiveFilter =
     scope === 'path' ||
+    selectedCategory !== 'all' ||
     priorityFilter !== 'all' ||
+    normalizedTitleQuery.length > 0 ||
     !showNonCanon ||
     !showShorts ||
     !showAnimated;
@@ -404,7 +494,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
               {highlightedEntry.mediaType === 'movie' ? 'Target Movie' : 'Target Series'}
             </span>
             <span className="font-display font-semibold">{highlightedEntry.displayTitle}</span>
-            <span className="font-mono-data text-xs text-[#a1abbe]">
+            <span className="font-mono-data text-xs text-[#b0bacd]">
               {scope === 'path'
                 ? `Showing ${sortedEntries.length} direct prerequisite & target titles`
                 : highlightedStepNumber > 0
@@ -428,10 +518,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   handleScopeChange('path');
                 }}
                 aria-pressed={scope === 'path'}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`min-h-[30px] rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
                   scope === 'path'
                     ? 'bg-emerald-500/20 text-emerald-200'
-                    : 'text-[#a1abbe] hover:text-[#f3f5f8]'
+                    : 'text-[#b0bacd] hover:text-[#f3f5f8]'
                 }`}
               >
                 Direct Prep Path ({pathCount})
@@ -440,10 +530,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 type="button"
                 onClick={() => handleScopeChange('franchise')}
                 aria-pressed={scope === 'franchise'}
-                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                className={`min-h-[30px] rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
                   scope === 'franchise'
                     ? 'bg-white/[0.12] text-[#f3f5f8]'
-                    : 'text-[#a1abbe] hover:text-[#f3f5f8]'
+                    : 'text-[#b0bacd] hover:text-[#f3f5f8]'
                 }`}
               >
                 Full Franchise ({franchise.entries.length})
@@ -454,7 +544,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
               <button
                 type="button"
                 onClick={scrollToHighlighted}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/25"
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition-colors duration-150 hover:bg-amber-500/25"
               >
                 <span>Jump to #{highlightedStepNumber}</span>
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -463,7 +553,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
             <button
               type="button"
               onClick={clearHighlight}
-              className="rounded-lg border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[#a1abbe] transition-colors hover:text-[#f3f5f8]"
+              className="min-h-[32px] rounded-lg border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#b0bacd] transition-colors duration-150 hover:text-[#f3f5f8]"
             >
               Clear
             </button>
@@ -476,7 +566,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
         aria-label="Timeline controls and progress"
         className="rounded-2xl border border-white/[0.08] bg-[#111520] p-4 sm:p-5"
       >
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {/* Row 1: Order Switcher + Progress Summary */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div
@@ -496,10 +586,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 type="button"
                 onClick={() => handleOrderChange('chronological')}
                 aria-pressed={orderMode === 'chronological'}
-                className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`relative z-10 inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
                   orderMode === 'chronological'
                     ? 'text-amber-300'
-                    : 'text-[#a1abbe] hover:text-[#f3f5f8]'
+                    : 'text-[#b0bacd] hover:text-[#f3f5f8]'
                 }`}
               >
                 <Clock className="h-4 w-4" aria-hidden="true" />
@@ -509,10 +599,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 type="button"
                 onClick={() => handleOrderChange('release')}
                 aria-pressed={orderMode === 'release'}
-                className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`relative z-10 inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
                   orderMode === 'release'
                     ? 'text-sky-300'
-                    : 'text-[#a1abbe] hover:text-[#f3f5f8]'
+                    : 'text-[#b0bacd] hover:text-[#f3f5f8]'
                 }`}
               >
                 <Calendar className="h-4 w-4" aria-hidden="true" />
@@ -522,7 +612,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
 
             {/* Progress Bar & Remaining Watch Time */}
             <div className="flex flex-1 flex-col gap-2 lg:max-w-md">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div
+                aria-live="polite"
+                className="flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
                 <span className="font-medium text-[#f3f5f8]">
                   <span className="tabular-nums text-amber-300">
                     {progressStats.watchedVisible}
@@ -531,7 +624,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   <span className="tabular-nums">{progressStats.totalVisible}</span> watched (
                   <span className="tabular-nums">{progressStats.percent}%</span>)
                 </span>
-                <span className="tabular-nums text-[#a1abbe]">
+                <span className="tabular-nums text-[#b0bacd]">
                   {progressStats.remainingMinutes === 0 && progressStats.totalVisible > 0 ? (
                     <span className="font-medium text-emerald-300">Completed</span>
                   ) : (
@@ -550,7 +643,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Franchise watch progress"
-                className="h-2 w-full overflow-hidden rounded-full bg-white/[0.07]"
+                className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]"
               >
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
@@ -562,16 +655,16 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
             </div>
           </div>
 
-          {/* Row 2: Priority Selector, Category Filters, Spoiler-Free, Progress Actions */}
-          <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-4 lg:flex-row lg:items-center lg:justify-between">
+          {/* Row 2: Priority Selector, Category Filters, Inline Search, Spoiler-Free */}
+          <div className="flex flex-col gap-3 border-t border-white/[0.06] pt-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
               {/* Priority Selector */}
               <div
-                className="flex flex-wrap items-center gap-1.5"
+                className="flex flex-wrap items-center gap-2"
                 role="group"
                 aria-label="Watch priority"
               >
-                <span className="mr-0.5 inline-flex items-center gap-1 text-xs font-medium text-[#707b91]">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#8b96ab]">
                   <Flag className="h-3 w-3 text-emerald-400" aria-hidden="true" />
                   <span>Priority:</span>
                 </span>
@@ -580,10 +673,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   type="button"
                   onClick={() => handlePriorityChange('essential')}
                   aria-pressed={scope === 'path' || priorityFilter === 'essential'}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     scope === 'path' || priorityFilter === 'essential'
                       ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200'
-                      : 'border-white/[0.08] bg-transparent text-[#a1abbe] hover:text-[#f3f5f8]'
+                      : 'border-white/[0.08] bg-transparent text-[#b0bacd] hover:border-white/[0.16] hover:text-[#f3f5f8]'
                   }`}
                 >
                   Essential Only (
@@ -594,10 +687,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   type="button"
                   onClick={() => handlePriorityChange('recommended')}
                   aria-pressed={scope === 'franchise' && priorityFilter === 'recommended'}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     scope === 'franchise' && priorityFilter === 'recommended'
                       ? 'border-sky-400/45 bg-sky-500/15 text-sky-200'
-                      : 'border-white/[0.08] bg-transparent text-[#a1abbe] hover:text-[#f3f5f8]'
+                      : 'border-white/[0.08] bg-transparent text-[#b0bacd] hover:border-white/[0.16] hover:text-[#f3f5f8]'
                   }`}
                 >
                   Essential + Rec. ({categoryCounts.recommendedOrEssential})
@@ -607,10 +700,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   type="button"
                   onClick={() => handlePriorityChange('all')}
                   aria-pressed={scope === 'franchise' && priorityFilter === 'all'}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     scope === 'franchise' && priorityFilter === 'all'
-                      ? 'border-white/[0.2] bg-white/[0.1] text-[#f3f5f8]'
-                      : 'border-white/[0.08] bg-transparent text-[#a1abbe] hover:text-[#f3f5f8]'
+                      ? 'border-white/[0.22] bg-white/[0.1] text-[#f3f5f8]'
+                      : 'border-white/[0.08] bg-transparent text-[#b0bacd] hover:border-white/[0.16] hover:text-[#f3f5f8]'
                   }`}
                 >
                   All ({franchise.entries.length})
@@ -621,20 +714,20 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
 
               {/* Include Category Filters */}
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Entry filters">
-                <span className="text-xs font-medium text-[#707b91]">Include:</span>
+                <span className="text-xs font-medium text-[#8b96ab]">Include:</span>
 
                 <button
                   type="button"
                   onClick={() => setShowNonCanon((v) => !v)}
                   aria-pressed={showNonCanon}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     showNonCanon
                       ? 'border-white/[0.16] bg-white/[0.08] text-[#f3f5f8]'
-                      : 'border-white/[0.08] bg-transparent text-[#707b91] hover:text-[#a1abbe]'
+                      : 'border-white/[0.08] bg-transparent text-[#8b96ab] hover:text-[#b0bacd]'
                   }`}
                 >
                   <span>Non-Canon</span>
-                  <span className="tabular-nums text-[11px] opacity-75">
+                  <span className="tabular-nums text-[11px] opacity-80">
                     ({categoryCounts.nonCanon})
                   </span>
                 </button>
@@ -643,14 +736,14 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   type="button"
                   onClick={() => setShowShorts((v) => !v)}
                   aria-pressed={showShorts}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     showShorts
                       ? 'border-white/[0.16] bg-white/[0.08] text-[#f3f5f8]'
-                      : 'border-white/[0.08] bg-transparent text-[#707b91] hover:text-[#a1abbe]'
+                      : 'border-white/[0.08] bg-transparent text-[#8b96ab] hover:text-[#b0bacd]'
                   }`}
                 >
                   <span>Shorts</span>
-                  <span className="tabular-nums text-[11px] opacity-75">
+                  <span className="tabular-nums text-[11px] opacity-80">
                     ({categoryCounts.shorts})
                   </span>
                 </button>
@@ -659,14 +752,14 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   type="button"
                   onClick={() => setShowAnimated((v) => !v)}
                   aria-pressed={showAnimated}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                     showAnimated
                       ? 'border-white/[0.16] bg-white/[0.08] text-[#f3f5f8]'
-                      : 'border-white/[0.08] bg-transparent text-[#707b91] hover:text-[#a1abbe]'
+                      : 'border-white/[0.08] bg-transparent text-[#8b96ab] hover:text-[#b0bacd]'
                   }`}
                 >
                   <span>Animated</span>
-                  <span className="tabular-nums text-[11px] opacity-75">
+                  <span className="tabular-nums text-[11px] opacity-80">
                     ({categoryCounts.animated})
                   </span>
                 </button>
@@ -675,7 +768,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="ml-1 text-xs font-medium text-amber-300 transition-colors hover:text-amber-200"
+                    className="ml-1 min-h-[32px] px-1.5 text-xs font-medium text-amber-300 transition-colors duration-150 hover:text-amber-200"
                   >
                     Show all
                   </button>
@@ -684,14 +777,41 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {franchise.entries.length > 8 && (
+                <div className="relative w-full sm:w-52">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8b96ab]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    value={titleQuery}
+                    onChange={(e) => setTitleQuery(e.target.value)}
+                    placeholder="Filter titles..."
+                    aria-label={`Filter titles in ${franchise.name}`}
+                    className="min-h-[32px] w-full rounded-full border border-white/[0.1] bg-[#090b10] py-1 pr-7 pl-8 text-xs text-[#f3f5f8] placeholder-[#8b96ab] transition-colors duration-150 focus:border-amber-400/60 focus:outline-none"
+                  />
+                  {titleQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setTitleQuery('')}
+                      aria-label="Clear title filter"
+                      className="absolute top-1/2 right-1.5 flex min-h-[24px] min-w-[24px] -translate-y-1/2 items-center justify-center rounded-full text-[#8b96ab] hover:bg-white/[0.08] hover:text-[#f3f5f8]"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={() => setSpoilerFree((v) => !v)}
                 aria-pressed={spoilerFree}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                   spoilerFree
                     ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
-                    : 'border-white/[0.1] bg-white/[0.04] text-[#a1abbe] hover:text-[#f3f5f8]'
+                    : 'border-white/[0.1] bg-white/[0.04] text-[#b0bacd] hover:text-[#f3f5f8]'
                 }`}
               >
                 {spoilerFree ? (
@@ -706,7 +826,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 <button
                   type="button"
                   onClick={markVisibleWatched}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#a1abbe] transition-colors hover:border-white/[0.2] hover:text-[#f3f5f8]"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#b0bacd] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#f3f5f8]"
                 >
                   <Check className="h-3 w-3" aria-hidden="true" />
                   <span>Mark all</span>
@@ -717,7 +837,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                 <button
                   type="button"
                   onClick={resetProgress}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#a1abbe] transition-colors hover:border-rose-400/40 hover:text-rose-200"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#b0bacd] transition-colors duration-150 hover:border-rose-400/40 hover:text-rose-200"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   <span>Reset</span>
@@ -725,6 +845,49 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
               )}
             </div>
           </div>
+
+          {/* Row 3: Optional Era / Continuity Categories */}
+          {categoryTabs.length > 0 && (
+            <div
+              className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-4"
+              role="group"
+              aria-label="Continuity category"
+            >
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#8b96ab]">
+                <Layers className="h-3 w-3 text-indigo-300" aria-hidden="true" />
+                <span>Category:</span>
+              </span>
+
+              <button
+                type="button"
+                onClick={() => handleCategoryChange('all')}
+                aria-pressed={selectedCategory === 'all'}
+                className={`min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                  selectedCategory === 'all'
+                    ? 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200'
+                    : 'border-white/[0.08] bg-transparent text-[#b0bacd] hover:border-white/[0.16] hover:text-[#f3f5f8]'
+                }`}
+              >
+                All Categories ({franchise.entries.length})
+              </button>
+
+              {categoryTabs.map((cat) => (
+                <button
+                  key={cat.name}
+                  type="button"
+                  onClick={() => handleCategoryChange(cat.name)}
+                  aria-pressed={selectedCategory === cat.name}
+                  className={`min-h-[32px] rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                    selectedCategory === cat.name
+                      ? 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200'
+                      : 'border-white/[0.08] bg-transparent text-[#b0bacd] hover:border-white/[0.16] hover:text-[#f3f5f8]'
+                  }`}
+                >
+                  {cat.name} ({cat.count})
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -732,15 +895,15 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
       {sortedEntries.length === 0 ? (
         <div className="rounded-2xl border border-white/[0.08] bg-[#111520] px-6 py-12 text-center">
           <p className="font-display text-base font-semibold text-[#f3f5f8]">
-            All entries are currently hidden by your active filters
+            No entries match your active filters
           </p>
-          <p className="mt-1.5 text-sm text-[#a1abbe]">
-            Reset priority or category filters above to display the watch order.
+          <p className="mt-1.5 text-sm text-[#b0bacd]">
+            Reset priority, category, or title filters above to display the watch order.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 inline-flex items-center rounded-lg border border-amber-400/35 bg-amber-500/15 px-4 py-2 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/25"
+            className="mt-4 inline-flex min-h-[36px] items-center rounded-lg border border-amber-400/35 bg-amber-500/15 px-4 py-2 text-xs font-semibold text-amber-200 transition-colors duration-150 hover:bg-amber-500/25"
           >
             Show all entries
           </button>
@@ -750,6 +913,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
           {sortedEntries.map((entry, idx) => {
             const isWatched = watchedSet.has(entry.entryKey);
             const isHighlighted = highlightedKey === entry.entryKey;
+            const isUpNext = !isWatched && firstUnwatchedKey === entry.entryKey && watchedKeys.length > 0;
             const displayStepNumber = idx + 1;
             const priorityStyle = PRIORITY_BADGE_STYLES[entry.priority];
 
@@ -761,8 +925,10 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                   isHighlighted
                     ? 'border-amber-400/75 bg-[#161b2a] ring-2 ring-amber-400/25'
                     : isWatched
-                      ? 'border-emerald-400/25 bg-[#0f161b]'
-                      : 'border-white/[0.08] bg-[#111520] hover:border-white/[0.16]'
+                      ? 'border-emerald-400/25 bg-[#0e1718]'
+                      : isUpNext
+                        ? 'border-amber-400/35 bg-[#131826]'
+                        : 'border-white/[0.08] bg-[#111520] hover:border-white/[0.18] hover:bg-[#141926]'
                 }`}
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -781,28 +947,28 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                       </span>
                     </div>
 
-                    <div className="relative aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0e17] sm:w-24">
+                    <div className="relative aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-[#0b0e17] shadow-md shadow-black/40 sm:w-24">
                       {entry.posterUrl ? (
                         <img
                           src={entry.posterUrl}
                           alt={`${entry.title} poster`}
                           loading="lazy"
                           className={`h-full w-full object-cover transition-opacity duration-200 ${
-                            isWatched ? 'opacity-65' : 'opacity-100'
+                            isWatched ? 'opacity-60' : 'opacity-100'
                           }`}
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-2 text-center">
                           {entry.mediaType === 'movie' ? (
-                            <Film className="h-5 w-5 text-[#707b91]" aria-hidden="true" />
+                            <Film className="h-5 w-5 text-[#8b96ab]" aria-hidden="true" />
                           ) : (
-                            <Tv className="h-5 w-5 text-[#707b91]" aria-hidden="true" />
+                            <Tv className="h-5 w-5 text-[#8b96ab]" aria-hidden="true" />
                           )}
-                          <span className="line-clamp-2 text-[10px] leading-tight font-medium text-[#a1abbe]">
+                          <span className="line-clamp-2 text-[10px] leading-tight font-medium text-[#b0bacd]">
                             {entry.title}
                           </span>
                           {entry.releaseYear && (
-                            <span className="font-mono-data text-[10px] text-[#707b91]">
+                            <span className="font-mono-data text-[10px] text-[#8b96ab]">
                               {entry.releaseYear}
                             </span>
                           )}
@@ -811,18 +977,25 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                     </div>
                   </div>
 
-                  {/* Middle: Metadata, Overview & Watch Notes */}
+                  {/* Middle: Clean Status Row, Title + Metadata, Overview & Watch Notes */}
                   <div className="min-w-0 flex-1 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       {isHighlighted && (
                         <button
                           type="button"
                           onClick={clearHighlight}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-amber-400/20 px-2.5 py-0.5 font-semibold text-amber-100 transition-colors hover:bg-amber-400/30"
+                          className="inline-flex min-h-[28px] items-center gap-1.5 rounded-full border border-amber-300/50 bg-amber-400/20 px-2.5 py-0.5 font-semibold text-amber-100 transition-colors duration-150 hover:bg-amber-400/30"
                           title="Clear search highlight"
                         >
                           <span>Selected title · ×</span>
                         </button>
+                      )}
+
+                      {isUpNext && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 font-semibold text-amber-200">
+                          <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                          <span>Up Next</span>
+                        </span>
                       )}
 
                       <span
@@ -832,19 +1005,12 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                         <span>{priorityStyle.label}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-0.5 font-medium text-amber-200">
-                        <Sparkles className="h-3 w-3 text-amber-300" aria-hidden="true" />
-                        <span>{entry.timelineLabel}</span>
-                      </span>
-
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-medium text-[#a1abbe]">
-                        {entry.mediaType === 'movie' ? (
-                          <Film className="h-3 w-3" aria-hidden="true" />
-                        ) : (
-                          <Tv className="h-3 w-3" aria-hidden="true" />
-                        )}
-                        <span>{entry.mediaType === 'movie' ? 'Movie' : 'Series'}</span>
-                      </span>
+                      {entry.category && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-0.5 font-medium text-indigo-200">
+                          <Layers className="h-2.5 w-2.5 text-indigo-300" aria-hidden="true" />
+                          <span>{entry.category}</span>
+                        </span>
+                      )}
 
                       {entry.isAnimated && (
                         <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 font-medium text-violet-200">
@@ -865,19 +1031,53 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="space-y-1.5">
                       <h2
                         className={`font-display text-lg font-bold tracking-tight sm:text-xl ${
-                          isWatched ? 'text-[#a1abbe] line-through decoration-white/25' : 'text-[#f3f5f8]'
+                          isWatched
+                            ? 'text-[#b0bacd] line-through decoration-white/25'
+                            : 'text-[#f3f5f8]'
                         }`}
                       >
                         {entry.displayTitle}
                       </h2>
 
-                      <div className="font-mono-data flex items-center gap-3 text-xs text-[#a1abbe]">
-                        {entry.releaseYear && <span>{entry.releaseYear}</span>}
-                        {entry.episodeCount && <span>{entry.episodeCount} ep.</span>}
-                        <span className="font-medium text-[#f3f5f8]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#b0bacd]">
+                        <span className="inline-flex items-center gap-1 font-medium text-amber-200">
+                          <Sparkles className="h-3 w-3 text-amber-300" aria-hidden="true" />
+                          <span>{entry.timelineLabel}</span>
+                        </span>
+                        <span aria-hidden="true" className="text-[#8b96ab]">
+                          ·
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          {entry.mediaType === 'movie' ? (
+                            <Film className="h-3 w-3 text-[#8b96ab]" aria-hidden="true" />
+                          ) : (
+                            <Tv className="h-3 w-3 text-[#8b96ab]" aria-hidden="true" />
+                          )}
+                          <span>{entry.mediaType === 'movie' ? 'Movie' : 'Series'}</span>
+                        </span>
+                        {entry.releaseYear && (
+                          <>
+                            <span aria-hidden="true" className="text-[#8b96ab]">
+                              ·
+                            </span>
+                            <span className="font-mono-data">{entry.releaseYear}</span>
+                          </>
+                        )}
+                        {entry.episodeCount && (
+                          <>
+                            <span aria-hidden="true" className="text-[#8b96ab]">
+                              ·
+                            </span>
+                            <span className="font-mono-data">{entry.episodeCount} ep.</span>
+                          </>
+                        )}
+                        <span aria-hidden="true" className="text-[#8b96ab]">
+                          ·
+                        </span>
+                        <span className="font-mono-data font-semibold text-[#f3f5f8]">
                           {entry.runtimeMinutes > 0
                             ? formatDuration(entry.runtimeMinutes)
                             : 'Runtime TBD'}
@@ -889,7 +1089,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                     <div className="relative">
                       <p
                         aria-hidden={spoilerFree}
-                        className={`max-w-[72ch] text-sm leading-relaxed text-[#a1abbe] transition-all duration-200 ${
+                        className={`max-w-[75ch] text-sm leading-relaxed text-[#b0bacd] transition-all duration-200 ${
                           spoilerFree ? 'select-none opacity-45 blur-sm' : ''
                         }`}
                       >
@@ -897,7 +1097,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                       </p>
                       {spoilerFree && (
                         <div className="pointer-events-none absolute inset-0 flex items-center">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#090b10]/90 px-2.5 py-1 text-[11px] font-medium text-[#a1abbe]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#090b10]/90 px-2.5 py-1 text-[11px] font-medium text-[#b0bacd]">
                             <EyeOff className="h-3 w-3 text-amber-300" aria-hidden="true" />
                             <span>Synopsis hidden in spoiler-free mode</span>
                           </span>
@@ -929,14 +1129,14 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                     )}
                   </div>
 
-                  {/* Right: Watched Checkbox & TMDB Link */}
-                  <div className="flex shrink-0 items-center justify-between gap-3 border-t border-white/[0.06] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                  {/* Right: Watched Checkbox */}
+                  <div className="flex shrink-0 items-center justify-end border-t border-white/[0.06] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                     <button
                       type="button"
                       role="checkbox"
                       aria-checked={isWatched}
                       onClick={() => toggleWatched(entry.entryKey)}
-                      className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                         isWatched
                           ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
                           : 'border-white/[0.12] bg-white/[0.04] text-[#f3f5f8] hover:border-amber-400/45 hover:bg-amber-500/10'
@@ -946,7 +1146,7 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                         className={`flex h-4 w-4 items-center justify-center rounded border ${
                           isWatched
                             ? 'border-emerald-300 bg-emerald-400 text-[#090b10]'
-                            : 'border-[#707b91] bg-transparent'
+                            : 'border-[#8b96ab] bg-transparent'
                         }`}
                         aria-hidden="true"
                       >
@@ -954,23 +1154,25 @@ export default function FranchiseTimeline({ franchise }: FranchiseTimelineProps)
                       </span>
                       <span>{isWatched ? 'Watched' : 'Mark watched'}</span>
                     </button>
-
-                    <a
-                      href={entry.tmdbUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#707b91] transition-colors hover:text-[#a1abbe]"
-                      title={`View ${entry.title} on TMDB`}
-                    >
-                      <span>TMDB</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
                   </div>
                 </div>
               </li>
             );
           })}
         </ol>
+      )}
+
+      {/* Floating Quick-Scroll Back to Top */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll back to top"
+          className="fixed right-5 bottom-5 z-30 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/[0.14] bg-[#111520]/95 px-3.5 py-2 text-xs font-semibold text-[#f3f5f8] shadow-lg shadow-black/50 backdrop-blur-md transition-colors duration-150 hover:border-amber-400/50 hover:text-amber-200"
+        >
+          <ArrowUp className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+          <span>Top</span>
+        </button>
       )}
     </div>
   );

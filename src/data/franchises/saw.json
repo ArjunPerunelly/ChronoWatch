@@ -1,0 +1,140 @@
+{
+  "slug": "saw",
+  "name": "Saw",
+  "description": "Untangle John Kramer’s timeline in true chronological order—placing Saw X right between Saw and Saw II.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 176,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2004 (The Bathroom Trap)",
+      "fallbackTitle": "Saw",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 103
+    },
+    {
+      "tmdbId": 951491,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Between Saw & Saw II (Mexico)",
+      "notes": "Takes place weeks after Saw and directly before Saw II.",
+      "fallbackTitle": "Saw X",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 118
+    },
+    {
+      "tmdbId": 215,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        176
+      ],
+      "timelineLabel": "2005 (Nerve Gas House)",
+      "fallbackTitle": "Saw II",
+      "fallbackYear": "2005",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 214,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        176,
+        215
+      ],
+      "timelineLabel": "2006 (Concurrent with IV)",
+      "fallbackTitle": "Saw III",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 663,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        214
+      ],
+      "timelineLabel": "2006 (Concurrent with III)",
+      "fallbackTitle": "Saw IV",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 11917,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2008 (Hoffman’s Rise)",
+      "fallbackTitle": "Saw V",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 22804,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2009",
+      "fallbackTitle": "Saw VI",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 41439,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2010 (The Final Chapter)",
+      "fallbackTitle": "Saw 3D",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 298250,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2017 (Barn Game)",
+      "fallbackTitle": "Jigsaw",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 602734,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2021 (Copycat Case)",
+      "fallbackTitle": "Spiral: From the Book of Saw",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 93
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

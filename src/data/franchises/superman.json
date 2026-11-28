@@ -1,0 +1,140 @@
+{
+  "slug": "superman",
+  "name": "Superman",
+  "description": "From Christopher Reeve’s Metropolis classics and Superman Returns to Man of Steel and James Gunn’s 2025 DCU reboot.",
+  "coverImage": "/covers/dc.svg",
+  "entries": [
+    {
+      "tmdbId": 1924,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Classic Superman",
+      "timelineLabel": "1978 (Donner Continuity)",
+      "fallbackTitle": "Superman",
+      "fallbackYear": "1978",
+      "fallbackRuntimeMinutes": 143
+    },
+    {
+      "tmdbId": 8536,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Classic Superman",
+      "essentialPrerequisites": [
+        1924
+      ],
+      "timelineLabel": "1980 (Donner Continuity)",
+      "fallbackTitle": "Superman II",
+      "fallbackYear": "1980",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 9531,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Classic Superman",
+      "timelineLabel": "1983 (Donner Continuity)",
+      "fallbackTitle": "Superman III",
+      "fallbackYear": "1983",
+      "fallbackRuntimeMinutes": 125
+    },
+    {
+      "tmdbId": 11411,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Classic Superman",
+      "timelineLabel": "1987 (Donner Continuity)",
+      "fallbackTitle": "Superman IV: The Quest for Peace",
+      "fallbackYear": "1987",
+      "fallbackRuntimeMinutes": 90
+    },
+    {
+      "tmdbId": 1452,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Classic Superman",
+      "essentialPrerequisites": [
+        1924,
+        8536
+      ],
+      "timelineLabel": "2006 (Alternate Follow-Up to II)",
+      "fallbackTitle": "Superman Returns",
+      "fallbackYear": "2006",
+      "fallbackRuntimeMinutes": 154
+    },
+    {
+      "tmdbId": 49521,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "DCEU",
+      "timelineLabel": "2013 (DCEU)",
+      "fallbackTitle": "Man of Steel",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 143
+    },
+    {
+      "tmdbId": 209112,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "DCEU",
+      "essentialPrerequisites": [
+        49521
+      ],
+      "timelineLabel": "2015 (DCEU)",
+      "fallbackTitle": "Batman v Superman: Dawn of Justice",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 151
+    },
+    {
+      "tmdbId": 791373,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "DCEU",
+      "essentialPrerequisites": [
+        49521,
+        209112
+      ],
+      "timelineLabel": "2017 (DCEU)",
+      "fallbackTitle": "Zack Snyder's Justice League",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 242
+    },
+    {
+      "tmdbId": 1061474,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "DCU",
+      "timelineLabel": "2025 (DCU Chapter One)",
+      "fallbackTitle": "Superman",
+      "fallbackYear": "2025",
+      "fallbackRuntimeMinutes": 130
+    }
+  ],
+  "genre": "Superhero"
+}

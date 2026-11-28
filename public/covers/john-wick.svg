@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090A10"/>
+  <radialGradient id="jw-glow" cx="72%" cy="48%" r="55%">
+    <stop offset="0%" stop-color="#A855F7" stop-opacity="0.24"/>
+    <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#090A10" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#jw-glow)"/>
+  <g stroke="#C084FC" opacity="0.34" stroke-width="1.6">
+    <circle cx="860" cy="315" r="180"/>
+    <circle cx="860" cy="315" r="126" stroke="#FBBF24"/>
+    <polygon points="860,180 995,315 860,450 725,315"/>
+  </g>
+</svg>

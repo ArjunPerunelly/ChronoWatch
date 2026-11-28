@@ -27,11 +27,11 @@ const enriched = await enrichFranchise(franchise);
   title={`${enriched.name} Watch Order — ChronoWatch`}
   description={enriched.description}
 >
-  <div class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+  <div class="mx-auto max-w-[1600px] space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
     <nav aria-label="Breadcrumb">
       <a
         href="/"
-        class="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111520] px-3 py-1.5 text-xs font-medium text-[#a1abbe] transition-colors hover:border-white/[0.16] hover:text-[#f3f5f8]"
+        class="inline-flex min-h-[32px] items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111520] px-3 py-1.5 text-xs font-medium text-[#b0bacd] transition-colors duration-150 hover:border-white/[0.16] hover:text-[#f3f5f8]"
       >
         <svg
           class="h-3.5 w-3.5"
@@ -53,52 +53,77 @@ const enriched = await enrichFranchise(franchise);
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <div class="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-8">
           <div class="space-y-3">
-            <h1 class="font-display text-3xl font-bold tracking-tight text-[#f3f5f8] sm:text-4xl">
+            <h1 class="text-balance font-display text-3xl font-bold tracking-tight text-[#f3f5f8] sm:text-4xl">
               {enriched.name}
             </h1>
-            <p class="max-w-[65ch] text-sm leading-relaxed text-[#a1abbe] sm:text-base">
+            <p class="max-w-[68ch] text-sm leading-relaxed text-[#b0bacd] sm:text-base">
               {enriched.description}
             </p>
           </div>
 
           <dl class="grid grid-cols-2 gap-4 border-t border-white/[0.06] pt-5 sm:grid-cols-4">
             <div>
-              <dt class="text-xs text-[#707b91]">Total Entries</dt>
+              <dt class="text-xs font-medium text-[#8b96ab]">Total Entries</dt>
               <dd class="font-mono-data mt-1 text-lg font-semibold text-[#f3f5f8]">
                 {enriched.stats.totalTitles}
               </dd>
             </div>
             <div>
-              <dt class="text-xs text-[#707b91]">Canon Titles</dt>
+              <dt class="text-xs font-medium text-[#8b96ab]">Canon Titles</dt>
               <dd class="font-mono-data mt-1 text-lg font-semibold text-amber-300">
                 {enriched.stats.canonTitles}
               </dd>
             </div>
             <div>
-              <dt class="text-xs text-[#707b91]">Total Runtime</dt>
+              <dt class="text-xs font-medium text-[#8b96ab]">Total Runtime</dt>
               <dd class="font-mono-data mt-1 text-lg font-semibold text-[#f3f5f8]">
                 {formatDuration(enriched.stats.totalMinutes)}
               </dd>
             </div>
             <div>
-              <dt class="text-xs text-[#707b91]">Format Split</dt>
-              <dd class="font-mono-data mt-1 text-sm font-medium text-[#a1abbe]">
+              <dt class="text-xs font-medium text-[#8b96ab]">Format Split</dt>
+              <dd class="font-mono-data mt-1 text-sm font-medium text-[#b0bacd]">
                 {enriched.stats.movieCount} films · {enriched.stats.seriesCount} series
               </dd>
             </div>
           </dl>
         </div>
 
-        <div class="relative min-h-[180px] border-t border-white/[0.06] bg-[#0b0e17] lg:col-span-4 lg:border-t-0 lg:border-l">
-          <img
-            src={enriched.coverImage}
-            alt={`${enriched.name} cover artwork`}
-            class="h-full w-full object-cover"
-          />
+        <div class="relative flex min-h-[210px] items-center justify-center overflow-hidden border-t border-white/[0.06] bg-[#0b0e17] p-5 lg:col-span-4 lg:border-t-0 lg:border-l">
+          {
+            enriched.backdropUrl ? (
+              <img
+                src={enriched.backdropUrl}
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 h-full w-full scale-105 object-cover opacity-30 blur-[1px]"
+              />
+            ) : (
+              <img
+                src={enriched.coverImage}
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 h-full w-full object-cover opacity-50"
+              />
+            )
+          }
           <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111520]/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#111520]/70"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111520]/85 via-[#111520]/45 to-[#090b10]/30 lg:bg-gradient-to-r lg:from-[#111520]/80"
             aria-hidden="true"
           />
+          {
+            (enriched.franchisePosterUrl ?? enriched.posterUrls[0]) && (
+              <div class="relative z-10 flex items-center justify-center">
+                <div class="aspect-[2/3] w-32 overflow-hidden rounded-xl border border-white/[0.16] bg-[#111520] shadow-2xl shadow-black/70 ring-1 ring-white/[0.06] sm:w-36 lg:w-40">
+                  <img
+                    src={enriched.franchisePosterUrl ?? enriched.posterUrls[0]}
+                    alt={`${enriched.name} poster`}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            )
+          }
         </div>
       </div>
     </section>

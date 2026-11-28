@@ -1,0 +1,105 @@
+{
+  "slug": "resident-evil",
+  "name": "Resident Evil",
+  "description": "Battle the T-Virus outbreak from The Hive beneath Raccoon City through Extinction, Retribution, The Final Chapter, and the 2021 reboot.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 1576,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "The Hive Outbreak (2002)",
+      "fallbackTitle": "Resident Evil",
+      "fallbackYear": "2002",
+      "fallbackRuntimeMinutes": 100
+    },
+    {
+      "tmdbId": 1577,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        1576
+      ],
+      "timelineLabel": "Raccoon City Fall (2004)",
+      "fallbackTitle": "Resident Evil: Apocalypse",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 94
+    },
+    {
+      "tmdbId": 7737,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        1576,
+        1577
+      ],
+      "timelineLabel": "Nevada Wasteland (2007)",
+      "fallbackTitle": "Resident Evil: Extinction",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 94
+    },
+    {
+      "tmdbId": 35791,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "Arcadia (2010)",
+      "fallbackTitle": "Resident Evil: Afterlife",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 97
+    },
+    {
+      "tmdbId": 71679,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "Umbrella Prime (2012)",
+      "fallbackTitle": "Resident Evil: Retribution",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 95
+    },
+    {
+      "tmdbId": 173897,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        1576,
+        1577,
+        7737
+      ],
+      "timelineLabel": "Return to The Hive (2016)",
+      "fallbackTitle": "Resident Evil: The Final Chapter",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 460458,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "1998 Reboot (Game Adaptation)",
+      "fallbackTitle": "Resident Evil: Welcome to Raccoon City",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 107
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

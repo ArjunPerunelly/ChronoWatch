@@ -1,0 +1,87 @@
+{
+  "slug": "toy-story",
+  "name": "Toy Story",
+  "description": "Follow Woody, Buzz Lightyear, and Andy’s toys—plus the in-universe sci-fi origin movie Lightyear.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 718789,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 1,
+      "isCanon": false,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "In-Universe 1995 Sci-Fi Film",
+      "notes": "Presented as the fictional movie Andy saw before getting his Buzz Lightyear toy.",
+      "fallbackTitle": "Lightyear",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 105
+    },
+    {
+      "tmdbId": 862,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Andy’s Room (1995)",
+      "fallbackTitle": "Toy Story",
+      "fallbackYear": "1995",
+      "fallbackRuntimeMinutes": 81
+    },
+    {
+      "tmdbId": 863,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        862
+      ],
+      "timelineLabel": "Al’s Toy Barn (1999)",
+      "fallbackTitle": "Toy Story 2",
+      "fallbackYear": "1999",
+      "fallbackRuntimeMinutes": 92
+    },
+    {
+      "tmdbId": 10193,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        862,
+        863
+      ],
+      "timelineLabel": "Sunnyside & College (2010)",
+      "fallbackTitle": "Toy Story 3",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 103
+    },
+    {
+      "tmdbId": 301528,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        862,
+        863,
+        10193
+      ],
+      "timelineLabel": "Road Trip & Carnival (2019)",
+      "fallbackTitle": "Toy Story 4",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 100
+    }
+  ],
+  "genre": "Animation & Family"
+}

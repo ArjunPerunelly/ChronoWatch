@@ -1,0 +1,77 @@
+{
+  "slug": "insidious",
+  "name": "Insidious",
+  "description": "Step into The Further in true chronological order—beginning with Elise Rainier’s prequels (Chapter 3 & The Last Key) before the Lambert family haunting.",
+  "coverImage": "/covers/horror.svg",
+  "entries": [
+    {
+      "tmdbId": 280092,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2007 (Brenner Apartment Prequel)",
+      "fallbackTitle": "Insidious: Chapter 3",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 97
+    },
+    {
+      "tmdbId": 406563,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1953 & 2010 (Five Keys)",
+      "notes": "Ending connects directly into the opening of the original Insidious.",
+      "fallbackTitle": "Insidious: The Last Key",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 103
+    },
+    {
+      "tmdbId": 49018,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2010 (Lambert House)",
+      "fallbackTitle": "Insidious",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 103
+    },
+    {
+      "tmdbId": 91586,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        49018
+      ],
+      "timelineLabel": "2010 (Minutes After Part 1)",
+      "fallbackTitle": "Insidious: Chapter 2",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 614479,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        49018,
+        91586
+      ],
+      "timelineLabel": "2020 (10 Years Later)",
+      "fallbackTitle": "Insidious: The Red Door",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 107
+    }
+  ],
+  "genre": "Horror & Thriller"
+}

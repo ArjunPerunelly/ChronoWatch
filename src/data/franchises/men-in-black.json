@@ -1,0 +1,63 @@
+{
+  "slug": "men-in-black",
+  "name": "Men in Black",
+  "description": "Protect Earth from the scum of the universe with Agents J and K across New York, 1969 Apollo 11, and London.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 607,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1997 (Orion’s Belt)",
+      "fallbackTitle": "Men in Black",
+      "fallbackYear": "1997",
+      "fallbackRuntimeMinutes": 98
+    },
+    {
+      "tmdbId": 608,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        607
+      ],
+      "timelineLabel": "2002 (Light of Zartha)",
+      "fallbackTitle": "Men in Black II",
+      "fallbackYear": "2002",
+      "fallbackRuntimeMinutes": 88
+    },
+    {
+      "tmdbId": 41154,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        607
+      ],
+      "timelineLabel": "2012 -> 1969 (ArcNet)",
+      "fallbackTitle": "Men in Black 3",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 106
+    },
+    {
+      "tmdbId": 479455,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2019 (London Branch)",
+      "fallbackTitle": "Men in Black: International",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 115
+    }
+  ],
+  "genre": "Drama & Classics"
+}

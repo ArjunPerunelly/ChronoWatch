@@ -1,0 +1,76 @@
+{
+  "slug": "mad-max",
+  "name": "Mad Max",
+  "description": "Burn through the Wasteland in chronological order—from Max Rockatansky’s patrol days to Furiosa’s Citadel rebellion and Fury Road.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 9659,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "Pre-Collapse (MFP Patrol)",
+      "fallbackTitle": "Mad Max",
+      "fallbackYear": "1979",
+      "fallbackRuntimeMinutes": 93
+    },
+    {
+      "tmdbId": 8810,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        9659
+      ],
+      "timelineLabel": "The Fuel Wars",
+      "fallbackTitle": "Mad Max 2",
+      "fallbackYear": "1981",
+      "fallbackRuntimeMinutes": 96
+    },
+    {
+      "tmdbId": 9355,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "Bartertown",
+      "fallbackTitle": "Mad Max Beyond Thunderdome",
+      "fallbackYear": "1985",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 786892,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "15 Years Pre-Fury Road",
+      "notes": "Ends right where Mad Max: Fury Road begins.",
+      "fallbackTitle": "Furiosa: A Mad Max Saga",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 149
+    },
+    {
+      "tmdbId": 76341,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        786892
+      ],
+      "timelineLabel": "The Citadel Chase",
+      "fallbackTitle": "Mad Max: Fury Road",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 120
+    }
+  ],
+  "genre": "Action & Adventure"
+}

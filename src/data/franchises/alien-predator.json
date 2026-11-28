@@ -1,0 +1,185 @@
+{
+  "slug": "alien-predator",
+  "name": "Alien & Predator",
+  "description": "Span seven centuries of sci-fi horror—from 1719 Comanche territory in Prey and 1980s Predator hunts to Prometheus, Alien, Romulus, and Aliens.",
+  "coverImage": "/covers/alien.svg",
+  "posterMovieId": 395,
+  "entries": [
+    {
+      "tmdbId": 766507,
+      "mediaType": "movie",
+      "releaseOrder": 13,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1719 (Northern Great Plains)",
+      "fallbackTitle": "Prey",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 100
+    },
+    {
+      "tmdbId": 106,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1987 (Val Verde)",
+      "fallbackTitle": "Predator",
+      "fallbackYear": "1987",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 169,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "1997 (Los Angeles)",
+      "fallbackTitle": "Predator 2",
+      "fallbackYear": "1990",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 395,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 4,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "2004 (AVP Crossover)",
+      "fallbackTitle": "AVP: Alien vs. Predator",
+      "fallbackYear": "2004",
+      "fallbackRuntimeMinutes": 101
+    },
+    {
+      "tmdbId": 440,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 5,
+      "isCanon": false,
+      "priority": "optional",
+      "timelineLabel": "2004 (AVP Crossover)",
+      "fallbackTitle": "Aliens vs Predator: Requiem",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 94
+    },
+    {
+      "tmdbId": 34851,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2010 (Game Preserve Planet)",
+      "fallbackTitle": "Predators",
+      "fallbackYear": "2010",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 346910,
+      "mediaType": "movie",
+      "releaseOrder": 12,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2018",
+      "fallbackTitle": "The Predator",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 70981,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2093 (LV-223)",
+      "fallbackTitle": "Prometheus",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 124
+    },
+    {
+      "tmdbId": 126889,
+      "mediaType": "movie",
+      "releaseOrder": 11,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2104 (Planet 4)",
+      "fallbackTitle": "Alien: Covenant",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 122
+    },
+    {
+      "tmdbId": 348,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2122 (USCSS Nostromo)",
+      "fallbackTitle": "Alien",
+      "fallbackYear": "1979",
+      "fallbackRuntimeMinutes": 117
+    },
+    {
+      "tmdbId": 945961,
+      "mediaType": "movie",
+      "releaseOrder": 14,
+      "chronologicalOrder": 11,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        348
+      ],
+      "timelineLabel": "2142 (Between Alien & Aliens)",
+      "notes": "Set 20 years after Alien and 37 years before Aliens.",
+      "fallbackTitle": "Alien: Romulus",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 119
+    },
+    {
+      "tmdbId": 679,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 12,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        348
+      ],
+      "timelineLabel": "2179 (Hadley's Hope)",
+      "fallbackTitle": "Aliens",
+      "fallbackYear": "1986",
+      "fallbackRuntimeMinutes": 137
+    },
+    {
+      "tmdbId": 8077,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 13,
+      "isCanon": true,
+      "priority": "recommended",
+      "timelineLabel": "2179 (Fiorina 161)",
+      "fallbackTitle": "Alien³",
+      "fallbackYear": "1992",
+      "fallbackRuntimeMinutes": 114
+    },
+    {
+      "tmdbId": 8078,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 14,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "2381 (USM Auriga)",
+      "fallbackTitle": "Alien Resurrection",
+      "fallbackYear": "1997",
+      "fallbackRuntimeMinutes": 109
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

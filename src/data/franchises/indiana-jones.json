@@ -1,0 +1,77 @@
+{
+  "slug": "indiana-jones",
+  "name": "Indiana Jones",
+  "description": "Join Dr. Henry Jones Jr. in chronological order—starting in 1935 Shanghai (Temple of Doom) before the 1936 Ark expedition.",
+  "coverImage": "/covers/action.svg",
+  "entries": [
+    {
+      "tmdbId": 87,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1935 (Shanghai & Pankot Palace)",
+      "notes": "Released second, but set one year before Raiders of the Lost Ark.",
+      "fallbackTitle": "Indiana Jones and the Temple of Doom",
+      "fallbackYear": "1984",
+      "fallbackRuntimeMinutes": 118
+    },
+    {
+      "tmdbId": 85,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "1936 (Ark of the Covenant)",
+      "fallbackTitle": "Raiders of the Lost Ark",
+      "fallbackYear": "1981",
+      "fallbackRuntimeMinutes": 115
+    },
+    {
+      "tmdbId": 89,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        85
+      ],
+      "timelineLabel": "1938 (Holy Grail)",
+      "fallbackTitle": "Indiana Jones and the Last Crusade",
+      "fallbackYear": "1989",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 217,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "timelineLabel": "1957 (Cold War)",
+      "fallbackTitle": "Indiana Jones and the Kingdom of the Crystal Skull",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 122
+    },
+    {
+      "tmdbId": 335977,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "essentialPrerequisites": [
+        85,
+        89
+      ],
+      "timelineLabel": "1969 (Apollo 11 Era)",
+      "fallbackTitle": "Indiana Jones and the Dial of Destiny",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 154
+    }
+  ],
+  "genre": "Action & Adventure"
+}

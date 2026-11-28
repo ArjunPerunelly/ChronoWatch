@@ -11,6 +11,7 @@ export const franchiseEntrySchema = z.object({
   episodeRange: z.string().min(1).optional(),
   isCanon: z.boolean(),
   priority: z.enum(['essential', 'recommended', 'optional']).default('recommended'),
+  category: z.string().min(1).optional(),
   essentialPrerequisites: z.array(z.number().int().positive()).optional(),
   timelineLabel: z.string().min(1),
   notes: z.string().optional(),
@@ -26,6 +27,8 @@ export const franchiseSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
   coverImage: z.string().min(1),
+  genre: z.string().optional(),
+  posterMovieId: z.number().int().positive().optional(),
   entries: z.array(franchiseEntrySchema).min(1),
 });
 

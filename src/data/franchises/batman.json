@@ -1,0 +1,169 @@
+{
+  "slug": "batman",
+  "name": "Batman",
+  "description": "Watch Gotham’s Dark Knight across Tim Burton and Joel Schumacher’s era, Christopher Nolan’s trilogy, Zack Snyder’s DCEU, and Matt Reeves’ The Batman Saga.",
+  "coverImage": "/covers/dc.svg",
+  "entries": [
+    {
+      "tmdbId": 268,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Burton / Schumacher",
+      "timelineLabel": "1989 (Earth-89)",
+      "fallbackTitle": "Batman",
+      "fallbackYear": "1989",
+      "fallbackRuntimeMinutes": 126
+    },
+    {
+      "tmdbId": 364,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Burton / Schumacher",
+      "essentialPrerequisites": [
+        268
+      ],
+      "timelineLabel": "1992 (Earth-89)",
+      "fallbackTitle": "Batman Returns",
+      "fallbackYear": "1992",
+      "fallbackRuntimeMinutes": 126
+    },
+    {
+      "tmdbId": 414,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Burton / Schumacher",
+      "timelineLabel": "1995 (Earth-97)",
+      "fallbackTitle": "Batman Forever",
+      "fallbackYear": "1995",
+      "fallbackRuntimeMinutes": 121
+    },
+    {
+      "tmdbId": 415,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Burton / Schumacher",
+      "timelineLabel": "1997 (Earth-97)",
+      "fallbackTitle": "Batman & Robin",
+      "fallbackYear": "1997",
+      "fallbackRuntimeMinutes": 125
+    },
+    {
+      "tmdbId": 272,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "The Dark Knight Trilogy",
+      "timelineLabel": "2005 (Nolanverse Year 1)",
+      "fallbackTitle": "Batman Begins",
+      "fallbackYear": "2005",
+      "fallbackRuntimeMinutes": 140
+    },
+    {
+      "tmdbId": 155,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "The Dark Knight Trilogy",
+      "essentialPrerequisites": [
+        272
+      ],
+      "timelineLabel": "2008 (Nolanverse)",
+      "fallbackTitle": "The Dark Knight",
+      "fallbackYear": "2008",
+      "fallbackRuntimeMinutes": 152
+    },
+    {
+      "tmdbId": 49026,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "The Dark Knight Trilogy",
+      "essentialPrerequisites": [
+        272,
+        155
+      ],
+      "timelineLabel": "2016 (Nolanverse Finale)",
+      "fallbackTitle": "The Dark Knight Rises",
+      "fallbackYear": "2012",
+      "fallbackRuntimeMinutes": 165
+    },
+    {
+      "tmdbId": 209112,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "DCEU",
+      "timelineLabel": "2015 (DCEU)",
+      "fallbackTitle": "Batman v Superman: Dawn of Justice",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 151
+    },
+    {
+      "tmdbId": 791373,
+      "mediaType": "movie",
+      "releaseOrder": 9,
+      "chronologicalOrder": 9,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "DCEU",
+      "essentialPrerequisites": [
+        209112
+      ],
+      "timelineLabel": "2017 (DCEU)",
+      "fallbackTitle": "Zack Snyder's Justice League",
+      "fallbackYear": "2021",
+      "fallbackRuntimeMinutes": 242
+    },
+    {
+      "tmdbId": 414906,
+      "mediaType": "movie",
+      "releaseOrder": 10,
+      "chronologicalOrder": 10,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "The Batman Saga",
+      "timelineLabel": "2022 (Matt Reeves Gotham)",
+      "fallbackTitle": "The Batman",
+      "fallbackYear": "2022",
+      "fallbackRuntimeMinutes": 176
+    },
+    {
+      "tmdbId": 194764,
+      "mediaType": "tv",
+      "releaseOrder": 11,
+      "chronologicalOrder": 11,
+      "season": 1,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "The Batman Saga",
+      "essentialPrerequisites": [
+        414906
+      ],
+      "timelineLabel": "2022 (Post-Flood Gotham)",
+      "fallbackTitle": "The Penguin",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 470
+    }
+  ],
+  "genre": "Superhero"
+}

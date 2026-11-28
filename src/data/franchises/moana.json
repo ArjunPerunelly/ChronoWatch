@@ -1,0 +1,38 @@
+{
+  "slug": "moana",
+  "name": "Moana",
+  "description": "Cross Oceania with Moana and Maui from restoring Te Fiti’s heart to breaking Nalo’s curse over Motufetu.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 277834,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Motunui -> Te Fiti",
+      "fallbackTitle": "Moana",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 107
+    },
+    {
+      "tmdbId": 1241982,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        277834
+      ],
+      "timelineLabel": "3 Years Later (Motufetu)",
+      "fallbackTitle": "Moana 2",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 100
+    }
+  ],
+  "genre": "Animation & Family"
+}

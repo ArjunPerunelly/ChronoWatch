@@ -1,0 +1,66 @@
+{
+  "slug": "frozen",
+  "name": "Frozen",
+  "description": "Visit Arendelle across Frozen, its seasonal shorts (Frozen Fever & Olaf’s Frozen Adventure), and Frozen II.",
+  "coverImage": "/covers/animation.svg",
+  "entries": [
+    {
+      "tmdbId": 109445,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "timelineLabel": "Arendelle Thaw",
+      "fallbackTitle": "Frozen",
+      "fallbackYear": "2013",
+      "fallbackRuntimeMinutes": 102
+    },
+    {
+      "tmdbId": 326359,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "isShort": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "Anna’s 19th Birthday (Short)",
+      "fallbackTitle": "Frozen Fever",
+      "fallbackYear": "2015",
+      "fallbackRuntimeMinutes": 8
+    },
+    {
+      "tmdbId": 460793,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "isShort": true,
+      "isAnimated": true,
+      "priority": "optional",
+      "timelineLabel": "First Holiday Season (Short)",
+      "fallbackTitle": "Olaf's Frozen Adventure",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 22
+    },
+    {
+      "tmdbId": 330457,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        109445
+      ],
+      "timelineLabel": "The Enchanted Forest (3 Years Later)",
+      "fallbackTitle": "Frozen II",
+      "fallbackYear": "2019",
+      "fallbackRuntimeMinutes": 103
+    }
+  ],
+  "genre": "Animation & Family"
+}

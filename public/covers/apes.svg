@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#080B0E"/>
+  <radialGradient id="ap-glow" cx="72%" cy="48%" r="55%">
+    <stop offset="0%" stop-color="#84CC16" stop-opacity="0.2"/>
+    <stop offset="55%" stop-color="#D97706" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#080B0E" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#ap-glow)"/>
+  <g stroke="#A3E635" opacity="0.3" stroke-width="1.6">
+    <circle cx="860" cy="315" r="190"/>
+    <circle cx="860" cy="315" r="130" stroke-dasharray="10 6"/>
+    <line x1="720" y1="315" x2="1000" y2="315"/>
+    <circle cx="860" cy="315" r="64" stroke="#FBBF24"/>
+  </g>
+</svg>

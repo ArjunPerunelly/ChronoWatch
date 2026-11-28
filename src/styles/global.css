@@ -9,8 +9,8 @@
     --border-hairline: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
     --text-primary: #f3f5f8;
-    --text-secondary: #a1abbe;
-    --text-muted: #707b91;
+    --text-secondary: #b0bacd;
+    --text-muted: #8b96ab;
     --accent-chrono: #f59e0b;
     --accent-release: #38bdf8;
   }
@@ -24,9 +24,21 @@
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+  }
+
+  button,
+  [role="button"],
+  [role="checkbox"],
+  a[href] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   ::selection {
@@ -56,6 +68,20 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: #333d54;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

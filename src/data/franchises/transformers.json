@@ -1,0 +1,120 @@
+{
+  "slug": "transformers",
+  "name": "Transformers",
+  "description": "Follow Cybertron’s civil war from Transformers One and Bumblebee’s 1987 Earth arrival through Rise of the Beasts and the Michael Bay saga.",
+  "coverImage": "/covers/scifi.svg",
+  "entries": [
+    {
+      "tmdbId": 698687,
+      "mediaType": "movie",
+      "releaseOrder": 8,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "isAnimated": true,
+      "priority": "essential",
+      "category": "Reboot / Origin",
+      "timelineLabel": "Cybertron Origins (Animated)",
+      "fallbackTitle": "Transformers One",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 104
+    },
+    {
+      "tmdbId": 424783,
+      "mediaType": "movie",
+      "releaseOrder": 6,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Reboot / Origin",
+      "timelineLabel": "1987 (California)",
+      "fallbackTitle": "Bumblebee",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 114
+    },
+    {
+      "tmdbId": 667538,
+      "mediaType": "movie",
+      "releaseOrder": 7,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Reboot / Origin",
+      "essentialPrerequisites": [
+        424783
+      ],
+      "timelineLabel": "1994 (Brooklyn & Peru)",
+      "fallbackTitle": "Transformers: Rise of the Beasts",
+      "fallbackYear": "2023",
+      "fallbackRuntimeMinutes": 127
+    },
+    {
+      "tmdbId": 1858,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 4,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Bayverse",
+      "timelineLabel": "2007 (Mission City)",
+      "fallbackTitle": "Transformers",
+      "fallbackYear": "2007",
+      "fallbackRuntimeMinutes": 144
+    },
+    {
+      "tmdbId": 8373,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 5,
+      "isCanon": true,
+      "priority": "recommended",
+      "category": "Bayverse",
+      "timelineLabel": "2009 (Egypt)",
+      "fallbackTitle": "Transformers: Revenge of the Fallen",
+      "fallbackYear": "2009",
+      "fallbackRuntimeMinutes": 149
+    },
+    {
+      "tmdbId": 38356,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 6,
+      "isCanon": true,
+      "priority": "essential",
+      "category": "Bayverse",
+      "essentialPrerequisites": [
+        1858
+      ],
+      "timelineLabel": "2011 (Chicago)",
+      "fallbackTitle": "Transformers: Dark of the Moon",
+      "fallbackYear": "2011",
+      "fallbackRuntimeMinutes": 154
+    },
+    {
+      "tmdbId": 91314,
+      "mediaType": "movie",
+      "releaseOrder": 4,
+      "chronologicalOrder": 7,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Bayverse",
+      "timelineLabel": "2014 (Hong Kong)",
+      "fallbackTitle": "Transformers: Age of Extinction",
+      "fallbackYear": "2014",
+      "fallbackRuntimeMinutes": 165
+    },
+    {
+      "tmdbId": 335988,
+      "mediaType": "movie",
+      "releaseOrder": 5,
+      "chronologicalOrder": 8,
+      "isCanon": true,
+      "priority": "optional",
+      "category": "Bayverse",
+      "timelineLabel": "2017 (Stonehenge)",
+      "fallbackTitle": "Transformers: The Last Knight",
+      "fallbackYear": "2017",
+      "fallbackRuntimeMinutes": 154
+    }
+  ],
+  "genre": "Sci-Fi & Fantasy"
+}

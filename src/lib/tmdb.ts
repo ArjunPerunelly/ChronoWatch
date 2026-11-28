@@ -60,6 +60,29 @@ type FetchResult<T> =
   | { ok: false; status: number; message: string };
 
 const responseCache = new Map<string, Promise<FetchResult<unknown>>>();
+const MAX_CONCURRENT_REQUESTS = 10;
+let activeRequests = 0;
+const requestQueue: Array<() => void> = [];
+
+async function withConcurrencyLimit<T>(fn: () => Promise<T>): Promise<T> {
+  if (activeRequests >= MAX_CONCURRENT_REQUESTS) {
+    await new Promise<void>((resolve) => {
+      requestQueue.push(resolve);
+    });
+  }
+  activeRequests++;
+  try {
+    return await fn();
+  } finally {
+    activeRequests--;
+    const next = requestQueue.shift();
+    if (next) next();
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 /**
  * Reads TMDB_API_KEY from Astro/Vite env or Node process.env, ignoring empty or placeholder values.
@@ -115,37 +138,62 @@ async function fetchTmdbJson<T>(endpoint: string, apiKey: string): Promise<Fetch
       url.searchParams.set('api_key', apiKey);
     }
 
-    try {
-      const res = await fetch(url.toString(), { headers });
-      if (!res.ok) {
-        if (res.status === 401) {
+    return withConcurrencyLimit(async () => {
+      const maxAttempts = 3;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          const res = await fetch(url.toString(), { headers });
+          if (res.status === 429 || (res.status >= 500 && res.status < 600)) {
+            if (attempt < maxAttempts) {
+              await sleep(250 * attempt);
+              continue;
+            }
+          }
+          if (!res.ok) {
+            if (res.status === 401) {
+              return {
+                ok: false,
+                status: 401,
+                message:
+                  'TMDB rejected TMDB_API_KEY (HTTP 401). Verify your v3 API key or v4 Read Access Token in .env.',
+              };
+            }
+            return {
+              ok: false,
+              status: res.status,
+              message: `TMDB returned HTTP ${res.status} for ${endpoint}.`,
+            };
+          }
+          const data = (await res.json()) as T;
+          return { ok: true, data };
+        } catch (err) {
+          if (attempt < maxAttempts) {
+            await sleep(250 * attempt);
+            continue;
+          }
+          const message = err instanceof Error ? err.message : 'Unknown network error';
           return {
             ok: false,
-            status: 401,
-            message:
-              'TMDB rejected TMDB_API_KEY (HTTP 401). Verify your v3 API key or v4 Read Access Token in .env.',
+            status: 0,
+            message: `Unable to reach TMDB API (${message}). Using local fallback metadata.`,
           };
         }
-        return {
-          ok: false,
-          status: res.status,
-          message: `TMDB returned HTTP ${res.status} for ${endpoint}.`,
-        };
       }
-      const data = (await res.json()) as T;
-      return { ok: true, data };
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unknown network error';
+
       return {
         ok: false,
         status: 0,
-        message: `Unable to reach TMDB API (${message}). Using local fallback metadata.`,
+        message: 'Unable to reach TMDB API after retries. Using local fallback metadata.',
       };
-    }
+    });
   })();
 
   responseCache.set(cacheKey, promise as Promise<FetchResult<unknown>>);
-  return promise;
+  const outcome = await promise;
+  if (!outcome.ok && outcome.status === 0) {
+    responseCache.delete(cacheKey);
+  }
+  return outcome;
 }
 
 function buildDisplayTitle(
@@ -181,6 +229,7 @@ function createFallbackEntry(entry: FranchiseEntryInput): EnrichedEntry {
     episodeCount: parsedEpisodes.length > 0 ? parsedEpisodes.length : undefined,
     isCanon: entry.isCanon,
     priority: entry.priority ?? 'recommended',
+    category: entry.category,
     essentialPrerequisites: entry.essentialPrerequisites,
     isShort: entry.isShort ?? false,
     isAnimated: entry.isAnimated ?? false,
@@ -189,7 +238,7 @@ function createFallbackEntry(entry: FranchiseEntryInput): EnrichedEntry {
     title: baseTitle,
     displayTitle: buildDisplayTitle(baseTitle, entry.season, entry.episodeRange),
     overview:
-      'TMDB overview unavailable without an API key. Add TMDB_API_KEY to .env to load posters, synopses, and verified runtimes.',
+      'Synopsis unavailable without API credentials.',
     posterUrl: null,
     backdropUrl: null,
     releaseDate: releaseYear,
@@ -200,18 +249,32 @@ function createFallbackEntry(entry: FranchiseEntryInput): EnrichedEntry {
   };
 }
 
+interface EnrichEntryResult {
+  enriched: EnrichedEntry;
+  rawPosterPath: string | null;
+  errorMessage: string | null;
+}
+
 async function enrichEntry(
   entry: FranchiseEntryInput,
   apiKey: string | null,
-): Promise<{ enriched: EnrichedEntry; errorMessage: string | null }> {
+): Promise<EnrichEntryResult> {
   if (!apiKey) {
-    return { enriched: createFallbackEntry(entry), errorMessage: null };
+    return {
+      enriched: createFallbackEntry(entry),
+      rawPosterPath: null,
+      errorMessage: null,
+    };
   }
 
   if (entry.mediaType === 'movie') {
     const result = await fetchTmdbJson<TmdbMovieResponse>(`/movie/${entry.tmdbId}`, apiKey);
     if (!result.ok) {
-      return { enriched: createFallbackEntry(entry), errorMessage: result.message };
+      return {
+        enriched: createFallbackEntry(entry),
+        rawPosterPath: null,
+        errorMessage: result.message,
+      };
     }
 
     const movie = result.data;
@@ -232,6 +295,7 @@ async function enrichEntry(
         chronologicalOrder: entry.chronologicalOrder,
         isCanon: entry.isCanon,
         priority: entry.priority ?? 'recommended',
+        category: entry.category,
         essentialPrerequisites: entry.essentialPrerequisites,
         isShort: entry.isShort ?? (runtimeMinutes > 0 && runtimeMinutes <= 40),
         isAnimated: entry.isAnimated ?? hasAnimationGenre,
@@ -239,15 +303,16 @@ async function enrichEntry(
         notes: entry.notes,
         title: baseTitle,
         displayTitle: baseTitle,
-        overview: movie.overview || 'No overview available on TMDB.',
+        overview: movie.overview || 'Synopsis unavailable.',
         posterUrl: getTmdbImageUrl(movie.poster_path, 'w342'),
-        backdropUrl: getTmdbImageUrl(movie.backdrop_path, 'w1280'),
+        backdropUrl: getTmdbImageUrl(movie.backdrop_path, 'w780'),
         releaseDate: movie.release_date ?? entry.fallbackYear ?? null,
         releaseYear: extractYear(movie.release_date) ?? entry.fallbackYear ?? null,
         runtimeMinutes,
         tmdbUrl: `https://www.themoviedb.org/movie/${entry.tmdbId}`,
         metadataSource: 'tmdb',
       },
+      rawPosterPath: movie.poster_path ?? null,
       errorMessage: null,
     };
   }
@@ -255,7 +320,11 @@ async function enrichEntry(
   // TV series enrichment (plus optional season/episodeRange calculation)
   const tvResult = await fetchTmdbJson<TmdbTvResponse>(`/tv/${entry.tmdbId}`, apiKey);
   if (!tvResult.ok) {
-    return { enriched: createFallbackEntry(entry), errorMessage: tvResult.message };
+    return {
+      enriched: createFallbackEntry(entry),
+      rawPosterPath: null,
+      errorMessage: tvResult.message,
+    };
   }
 
   const show = tvResult.data;
@@ -267,7 +336,7 @@ async function enrichEntry(
 
   let posterPath = show.poster_path;
   let releaseDate = show.first_air_date ?? entry.fallbackYear ?? null;
-  let overview = show.overview || 'No overview available on TMDB.';
+  let overview = show.overview || 'Synopsis unavailable.';
   let runtimeMinutes = entry.fallbackRuntimeMinutes ?? 0;
   let episodeCount: number | undefined;
 
@@ -327,6 +396,7 @@ async function enrichEntry(
       episodeCount,
       isCanon: entry.isCanon,
       priority: entry.priority ?? 'recommended',
+      category: entry.category,
       essentialPrerequisites: entry.essentialPrerequisites,
       isShort: entry.isShort ?? false,
       isAnimated: entry.isAnimated ?? hasAnimationGenre,
@@ -336,13 +406,14 @@ async function enrichEntry(
       displayTitle: buildDisplayTitle(baseTitle, entry.season, entry.episodeRange),
       overview,
       posterUrl: getTmdbImageUrl(posterPath, 'w342'),
-      backdropUrl: getTmdbImageUrl(show.backdrop_path, 'w1280'),
+      backdropUrl: getTmdbImageUrl(show.backdrop_path, 'w780'),
       releaseDate,
       releaseYear: extractYear(releaseDate) ?? entry.fallbackYear ?? null,
       runtimeMinutes,
       tmdbUrl: `https://www.themoviedb.org/tv/${entry.tmdbId}`,
       metadataSource: 'tmdb',
     },
+    rawPosterPath: posterPath ?? null,
     errorMessage: null,
   };
 }
@@ -371,11 +442,78 @@ export async function enrichFranchise(
     errorMessage: firstError,
   };
 
+  const prioritizedEntries = [...entries].sort((a, b) => {
+    const rank = { essential: 0, recommended: 1, optional: 2 };
+    const diff = rank[a.priority] - rank[b.priority];
+    return diff !== 0 ? diff : a.releaseOrder - b.releaseOrder;
+  });
+
+  const posterUrls: string[] = [];
+  const seenPosters = new Set<string>();
+  for (const item of prioritizedEntries) {
+    if (item.posterUrl && !seenPosters.has(item.posterUrl)) {
+      seenPosters.add(item.posterUrl);
+      posterUrls.push(item.posterUrl);
+      if (posterUrls.length === 4) break;
+    }
+  }
+
+  const backdropUrlFromEntries =
+    prioritizedEntries.find((item) => item.backdropUrl !== null)?.backdropUrl ?? null;
+
+  let franchisePosterUrl: string | null = null;
+  let flagshipBackdropUrl: string | null = null;
+
+  if (apiKey) {
+    if (franchise.posterMovieId !== undefined) {
+      const existing = results.find(
+        (r) => r.enriched.mediaType === 'movie' && r.enriched.tmdbId === franchise.posterMovieId,
+      );
+      if (existing?.rawPosterPath) {
+        franchisePosterUrl = getTmdbImageUrl(existing.rawPosterPath, 'w500');
+        flagshipBackdropUrl = existing.enriched.backdropUrl;
+      } else {
+        const movieRes = await fetchTmdbJson<TmdbMovieResponse>(
+          `/movie/${franchise.posterMovieId}`,
+          apiKey,
+        );
+        if (movieRes.ok && movieRes.data.poster_path) {
+          franchisePosterUrl = getTmdbImageUrl(movieRes.data.poster_path, 'w500');
+          flagshipBackdropUrl = getTmdbImageUrl(movieRes.data.backdrop_path, 'w780');
+        }
+      }
+    }
+
+    if (!franchisePosterUrl) {
+      const rank = { essential: 0, recommended: 1, optional: 2 };
+      const flagshipResult = [...results]
+        .filter((r) => Boolean(r.rawPosterPath))
+        .sort((a, b) => {
+          const canonDiff = (a.enriched.isCanon ? 0 : 1) - (b.enriched.isCanon ? 0 : 1);
+          if (canonDiff !== 0) return canonDiff;
+          const pDiff = rank[a.enriched.priority] - rank[b.enriched.priority];
+          return pDiff !== 0 ? pDiff : a.enriched.releaseOrder - b.enriched.releaseOrder;
+        })[0];
+
+      if (flagshipResult?.rawPosterPath) {
+        franchisePosterUrl = getTmdbImageUrl(flagshipResult.rawPosterPath, 'w500');
+        flagshipBackdropUrl = flagshipResult.enriched.backdropUrl;
+      }
+    }
+  }
+
+  const finalFranchisePosterUrl = franchisePosterUrl ?? posterUrls[0] ?? null;
+  const backdropUrl = flagshipBackdropUrl ?? backdropUrlFromEntries;
+
   return {
     slug: franchise.slug,
     name: franchise.name,
     description: franchise.description,
     coverImage: franchise.coverImage,
+    genre: franchise.genre,
+    franchisePosterUrl: finalFranchisePosterUrl,
+    posterUrls,
+    backdropUrl,
     entries,
     stats: computeFranchiseStats(entries),
     tmdbStatus,

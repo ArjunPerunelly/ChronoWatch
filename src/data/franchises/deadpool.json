@@ -1,0 +1,52 @@
+{
+  "slug": "deadpool",
+  "name": "Deadpool",
+  "description": "Wade Wilson’s complete merc-with-a-mouth saga from Fox’s Earth-10005 through his multiversal team-up with Logan in Deadpool & Wolverine.",
+  "coverImage": "/covers/x-men.svg",
+  "entries": [
+    {
+      "tmdbId": 293660,
+      "mediaType": "movie",
+      "releaseOrder": 1,
+      "chronologicalOrder": 1,
+      "isCanon": true,
+      "priority": "essential",
+      "timelineLabel": "2016 (Earth-10005)",
+      "fallbackTitle": "Deadpool",
+      "fallbackYear": "2016",
+      "fallbackRuntimeMinutes": 108
+    },
+    {
+      "tmdbId": 383498,
+      "mediaType": "movie",
+      "releaseOrder": 2,
+      "chronologicalOrder": 2,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        293660
+      ],
+      "timelineLabel": "2018 (Earth-10005)",
+      "fallbackTitle": "Deadpool 2",
+      "fallbackYear": "2018",
+      "fallbackRuntimeMinutes": 119
+    },
+    {
+      "tmdbId": 533535,
+      "mediaType": "movie",
+      "releaseOrder": 3,
+      "chronologicalOrder": 3,
+      "isCanon": true,
+      "priority": "essential",
+      "essentialPrerequisites": [
+        293660,
+        383498
+      ],
+      "timelineLabel": "2024 (TVA / Multiverse)",
+      "fallbackTitle": "Deadpool & Wolverine",
+      "fallbackYear": "2024",
+      "fallbackRuntimeMinutes": 128
+    }
+  ],
+  "genre": "Superhero"
+}
